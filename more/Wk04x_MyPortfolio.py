@@ -314,7 +314,7 @@ def _(mo):
         *   Go to your repository page on **GitHub.com**.
         *   Click **Settings** (top bar) -> **Pages** (left sidebar).
         *   Under "Branch", select `docs` and click **Save**.
-        *   Wait several minutes, refresh the page, and GitHub will give you a link (e.g., `https://yourname.github.io/AF1204/`).
+        *   Wait several minutes, refresh the page, and GitHub will give you a link (e.g., `https://bayesug-ai.github.io/repoAF1204-yourUsername/`).
 
     **You can now send that link to anyone, and your interactive dashboard will work on their phone or laptop!**
     """)
