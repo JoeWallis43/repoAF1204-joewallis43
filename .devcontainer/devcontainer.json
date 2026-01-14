@@ -1,0 +1,26 @@
+{
+    "name": "Python + Marimo Container",
+    
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-toolsai.jupyter", 
+                "marimo-team.vscode-marimo"
+            ]
+        }
+    },
+    
+    "postCreateCommand": "pip install ipykernel uv marimo plotly.express", // streamlit 
+    "forwardPorts": [2718, 8000],
+    "portsAttributes": {
+        "2718": {
+        "label": "Marimo App",
+        "onAutoForward": "openBrowser"
+        },
+        "8000": {
+        "label": "html-wasm",
+        "onAutoForward": "openBrowser"
+        }
+    }
+}

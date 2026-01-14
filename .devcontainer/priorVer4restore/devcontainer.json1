@@ -1,0 +1,15 @@
+{
+    "name": "Python + Marimo Container",
+    
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-toolsai.jupyter", 
+                "marimo-team.vscode-marimo"
+            ]
+        }
+    },
+    
+    "postCreateCommand": "pip install ipykernel uv marimo"
+}
