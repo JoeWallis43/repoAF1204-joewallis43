@@ -11,7 +11,7 @@
 
 import marimo
 
-__generated_with = "0.19.2"
+__generated_with = "0.19.4"
 app = marimo.App()
 
 
@@ -20,7 +20,7 @@ def _(mo):
     mo.md(r"""
     ---
     ## 🎓 Personal Portfolio Webpage
-    Combine everything we've learned so far (e.g., data loading, analysis, and visualization) into a multi-tabbed webpage featuring interactive chart and dashboard
+    Combine everything learned so far (e.g., data loading, preparation, and visualization) into a multi-tabbed webpage featuring interactive chart and dashboard
     """)
     return
 
@@ -31,9 +31,8 @@ def _():
     import marimo as mo
     import pandas as pd
 
+    # Require micropip to install packages in the WASM environment
     import micropip
-
-    #await micropip.install('pyarrow')
     return micropip, mo, pd
 
 
@@ -41,21 +40,26 @@ def _():
 def _(pd):
     # 1: Setup & Data Prep
 
-    # Get data ready for the dashboard
+    # Get data ready for the dynamic webpage
 
-    # Note: This approach does not work due to GitHub Pages compression issue
+    # Note: The local-data-loading approach below does not work due to GitHub Pages compression issue
+    #===============================================================================================
+    # Must place data file in subfolder 'public' of the folder where the marimo notebook is located
+    # (required to locate and include the data when exporting as html-wasm)
+    # 
     #filename = mo.notebook_location() / "public" / 'sp500_ZScore_avgCoDebt.csv'
     #df_final = pd.read_csv(str(filename))
-    # Must place data file in subfolder 'public' of the folder where the marimo notebook is 
-    # This is required to include and locate the data when exporting as html-wasm
 
-    # Use the raw gist URL
+    # Instead, use a raw gist URL approach to load the data (already hosted online) remotely 
+    #=======================================================================================
     csv_url = "https://gist.githubusercontent.com/DrAYim/80393243abdbb4bfe3b45fef58e8d3c8/raw/acd66213efc7ae2c353ab913e58c694534ae90f7/sp500_ZScore_avgCoDebt.csv"
 
     df_final = pd.read_csv(csv_url)
 
     df_final = df_final.dropna(subset=['AvgCost_of_Debt', 'Z_Score_lag', 'Sector_Key'])
-    df_final = df_final[df_final['Z_Score_lag'] < 50] # Filter extreme outliers
+    # Filter outliers to reduce distortion in visualizations
+    df_final = df_final[(df_final['AvgCost_of_Debt'] < 5)]   # 5 means 500%
+    #df_final = df_final[(df_final['AvgCost_of_Debt'] > 0) & (df_final['Z_Score_lag'] < 20)]
     df_final['Debt_Cost_Percent'] = df_final['AvgCost_of_Debt'] * 100
     return (df_final,)
 
@@ -65,7 +69,6 @@ def _(df_final, mo):
     # 2: Define the UI Controls (The "Inputs")
 
     # create the widgets here. In marimo, assigning them to a variable makes them available globally.
-
 
     # 1. A Dropdown to select Sectors
     all_sectors = sorted(df_final['Sector_Key'].unique().tolist())
@@ -109,8 +112,13 @@ def _(cap_slider, df_final, sector_dropdown):
 
 @app.cell
 async def _(micropip):
-    #import micropip
+    # Await installation of plotly in the WASM environment
     await micropip.install('plotly');
+
+    # What does await do here? 
+    # It pauses execution of the code until the package is installed, 
+    # considering that installing a package is an asynchronous operation 
+    # (which means taking some time to complete)
 
     import plotly.express as px
     return (px,)
@@ -121,7 +129,6 @@ def _(count, filtered_portfolio, mo, pd, px):
     # 4: The Visualizations
 
     # Create the plots based on the filtered data.
-
 
     #=========================================
     # Plot 1: The Financial Analysis (Scatter)
@@ -173,22 +180,25 @@ def _(count, filtered_portfolio, mo, pd, px):
     # df_regline = filtered_portfolio[
     #    (filtered_portfolio['Debt_Cost_Percent'] < 5) # Assuming decimal format (0.15 = 15%)
     #    ]
-    # x = df_regline['Z_Score_lag'].astype(float)
-    # y = df_regline['Debt_Cost_Percent'].astype(float)
+    # 
+    # # Only calculate regression if there are data points
+    # if not df_regline.empty:
+    #     x = df_regline['Z_Score_lag'].astype(float)
+    #     y = df_regline['Debt_Cost_Percent'].astype(float)
 
-    # # get slope & intercept
-    # slope, intercept = np.polyfit(x, y, 1)
+    #     # get slope & intercept
+    #     slope, intercept = np.polyfit(x, y, 1)
 
-    # # create x-range for a smooth line
-    # x_line = np.linspace(x.min(), x.max(), 100)
-    # y_line = intercept + slope * x_line
+    #     # create x-range for a smooth line
+    #     x_line = np.linspace(x.min(), x.max(), 100)
+    #     y_line = intercept + slope * x_line
 
-    # # add regression line to existing fig
-    # line_trace = px.line(x=x_line, y=y_line#, labels={'x':'Z_Score_lag','y':'Debt_Cost_Percent'}
-    # ).data[0]
-    # line_trace.update(line=dict(width=0.5, color='black'))
+    #     # add regression line to existing fig
+    #     line_trace = px.line(x=x_line, y=y_line#, labels={'x':'Z_Score_lag','y':'Debt_Cost_Percent'}
+    #     ).data[0]
+    #     line_trace.update(line=dict(width=0.5, color='black'))
 
-    # fig_portfolio.add_trace(line_trace)
+    #     fig_portfolio.add_trace(line_trace)
     # #==============================================
 
     # Wrap the plot in a marimo UI element
@@ -197,7 +207,7 @@ def _(count, filtered_portfolio, mo, pd, px):
 
     #=========================================
     # Plot 2: Personal Travel Map (Hardcoded demo data for the 'Hobbies' tab)
-    # Teachers note: Explain that this simulates data representing their travel history
+    # This simulates travel history data  
     travel_data = pd.DataFrame({
         'City': ['London', 'New York', 'Tokyo', 'Sydney', 'Paris'],
         'Lat': [51.5, 40.7, 35.6, -33.8, 48.8],
@@ -226,7 +236,7 @@ def _(count, filtered_portfolio, mo, pd, px):
 
 @app.cell
 def _(cap_slider, chart_element, fig_travel, mo, sector_dropdown):
-    # 5: The "Portfolio" Layout (The Multi-Tab Web App)
+    # 5: The "Portfolio" Layout (a Multi-Tab Webpage)
 
     # Combine everything into a polished, tabbed interface using Markdown and mo.ui.tabs.
 
@@ -236,7 +246,6 @@ def _(cap_slider, chart_element, fig_travel, mo, sector_dropdown):
     # Using standard Markdown for formatting
     tab_cv = mo.md(
         """
-        # 🎓 Jane Doe
         ### Aspiring Financial Analyst | Data Science Enthusiast
 
         **Summary:**
@@ -274,7 +283,13 @@ def _(cap_slider, chart_element, fig_travel, mo, sector_dropdown):
     ])
 
 
-    # --- STEP 6: ASSEMBLE THE DASHBOARD ---
+    return tab_cv, tab_data_content, tab_personal
+
+
+@app.cell
+def _(mo, tab_cv, tab_data_content, tab_personal):
+    # 6: Assemble and display the multi-tab webpage
+
     # This creates the actual clickable menu
     app_tabs = mo.ui.tabs({
         "📄 About Me": tab_cv,
@@ -288,77 +303,6 @@ def _(cap_slider, chart_element, fig_travel, mo, sector_dropdown):
     ---
     {app_tabs}
     """)
-    return
-
-
-@app.cell
-def _(mo):
-    mo.md(r"""
-    ---
-    ### 🏆 **How to publish this multi-tabbed webpage to the world (Free):**
-
-    Since we are using GitHub Codespaces, you can turn this notebook into a real website in 3 steps:
-
-    1.  **Export:** Open the **Terminal** (`Ctrl+`) and type the command below to export this notebook to the subfolder `docs` (with an `index.html` file created there):
-        ```bash
-        marimo export html-wasm Wk04x_MyPortfolio.py -o docs --sandbox
-        ```
-        - _Note_: data files must be placed in the subfolder `public` of the folder where the marimo notebook is located
-
-    2.  **Push to GitHub:**
-        *   Click the **Source Control** icon (on the left sidebar).
-        *   Type a message (e.g., "My first website") and click **Commit**.
-        *   Click **Sync Changes** (or Push).
-
-    3.  **Activate Website:**
-        *   Go to your repository page on **GitHub.com**.
-        *   Click **Settings** (top bar) -> **Pages** (left sidebar).
-        *   Under "Branch", select `docs` and click **Save**.
-        *   Wait several minutes, refresh the page, and GitHub will give you a link (e.g., `https://bayesug-ai.github.io/repoAF1204-yourUsername/`).
-
-    **You can now send that link to anyone, and your interactive dashboard will work on their phone or laptop!**
-    """)
-    return
-
-
-@app.cell
-def _(mo):
-    mo.md(r"""
-    ---
-
-    _**Home Exercise**_
-
-    - Read the following pages to learn more about
-        - _Creating a GitHub Pages site_
-            - https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
-        - How to include data when _exporting marimo notebook as html-wasm file_
-            - https://docs.marimo.io/guides/exporting/#export-to-wasm-powered-html
-    """)
-    return
-
-
-@app.cell
-def _(pd):
-    import os 
-    from pathlib import Path
-
-    # Extract repo name and construct path
-    repo_name = os.getenv('GITHUB_REPOSITORY', '').split('/')[-1]  # "StudentVersion"
-    workspace_root = Path('/workspaces') / repo_name
-
-    data_file = workspace_root / "public" / "sp500_ZScore_avgCoDebt.csv"
-    df_my = pd.read_csv(data_file)
-
-    df_my
-    return (os,)
-
-
-@app.cell
-def _(os):
-    # Check all environment variables available
-    #import os
-    env_vars = {k: v for k, v in os.environ.items() if 'CODESPACE' in k or 'GITHUB' in k or 'WORKSPACE' in k}
-    env_vars
     return
 
 
