@@ -1,297 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="./favicon.ico" />
-    <!-- Preload is necessary because we show these images when we disconnect from the server,
-    but at that point we cannot load these images from the server -->
-    <link rel="preload" href="./assets/gradient-yHQUC_QB.png" as="image" />
-    <link rel="preload" href="./assets/noise-60BoTA8O.png" as="image" />
-    <!-- Preload the fonts -->
-    <link rel="preload" href="./assets/Lora-VariableFont_wght-B2ootaw-.ttf" as="font" crossorigin="anonymous" />
-    <link rel="preload" href="./assets/PTSans-Regular-CxL0S8W7.ttf" as="font" crossorigin="anonymous" />
-    <link rel="preload" href="./assets/PTSans-Bold-D9fedIX3.ttf" as="font" crossorigin="anonymous" />
-    <link rel="preload" href="./assets/FiraMono-Regular-BTCkDNvf.ttf" as="font" crossorigin="anonymous" />
-    <link rel="preload" href="./assets/FiraMono-Medium-DU3aDxX5.ttf" as="font" crossorigin="anonymous" />
-    <link rel="preload" href="./assets/FiraMono-Bold-CLVRCuM9.ttf" as="font" crossorigin="anonymous" />
-
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="a marimo app" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <link rel="manifest" href="./manifest.json" />
-
-    <script data-marimo="true">
-      function __resizeIframe(obj) {
-        const scrollbarHeight = 20; // Max between windows, mac, and linux
-
-        function setHeight() {
-          // Guard against race condition where iframe isn't ready
-          if (!obj.contentWindow?.document?.documentElement) {
-            return;
-          }
-          const element = obj.contentWindow.document.documentElement;
-          // If there is no vertical scrollbar, we don't need to resize the iframe
-          if (element.scrollHeight === element.clientHeight) {
-            return;
-          }
-
-          // Create a new height that includes the scrollbar height if it's visible
-          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
-          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
-
-          // Only update the height if it's different from the current height
-          if (obj.style.height !== `${newHeight}px`) {
-            obj.style.height = `${newHeight}px`;
-          }
-        }
-
-        // Resize the iframe to the height of the content and bottom scrollbar height
-        setHeight();
-
-        // Resize the iframe when the content changes
-        const resizeObserver = new ResizeObserver((_entries) => {
-          setHeight();
-        });
-        // Only observe if iframe content is ready
-        if (obj.contentWindow?.document?.body) {
-          resizeObserver.observe(obj.contentWindow.document.body);
-        }
-      }
-    </script>
-    <marimo-filename hidden>notebook.py</marimo-filename>
-    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
-    <marimo-version data-version="{{ version }}" hidden></marimo-version>
-    <marimo-user-config data-config="{{ user_config }}" hidden></marimo-user-config>
-    <marimo-server-token data-token="{{ server_token }}" hidden></marimo-server-token>
-    <!-- /TODO -->
-    <title>Wk04x MyPortfolio</title>
-    <script type="module" crossorigin src="./assets/index-Cq_ZnpmP.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/preload-helper-BW0IMuFq.js">
-    <link rel="modulepreload" crossorigin href="./assets/hotkeys-uKX61F1_.js">
-    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-BLUna9fQ.js">
-    <link rel="modulepreload" crossorigin href="./assets/precisionRound-Cl9k9ZmS.js">
-    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-DzliDDTm.js">
-    <link rel="modulepreload" crossorigin href="./assets/vega-loader.browser-C8wT63Va.js">
-    <link rel="modulepreload" crossorigin href="./assets/_Uint8Array-BGESiCQL.js">
-    <link rel="modulepreload" crossorigin href="./assets/tooltip-CrRUCOBw.js">
-    <link rel="modulepreload" crossorigin href="./assets/clsx-D0MtrJOx.js">
-    <link rel="modulepreload" crossorigin href="./assets/cn-C1rgT0yh.js">
-    <link rel="modulepreload" crossorigin href="./assets/chunk-LvLJmgfZ.js">
-    <link rel="modulepreload" crossorigin href="./assets/react-BGmjiNul.js">
-    <link rel="modulepreload" crossorigin href="./assets/compiler-runtime-DeeZ7FnK.js">
-    <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-DN_bIXfG.js">
-    <link rel="modulepreload" crossorigin href="./assets/badge-DAnNhy3O.js">
-    <link rel="modulepreload" crossorigin href="./assets/useEventListener-COkmyg1v.js">
-    <link rel="modulepreload" crossorigin href="./assets/button-B8cGZzP5.js">
-    <link rel="modulepreload" crossorigin href="./assets/react-dom-C9fstfnp.js">
-    <link rel="modulepreload" crossorigin href="./assets/Combination-D1TsGrBC.js">
-    <link rel="modulepreload" crossorigin href="./assets/menu-items-9PZrU2e0.js">
-    <link rel="modulepreload" crossorigin href="./assets/dist-CBrDuocE.js">
-    <link rel="modulepreload" crossorigin href="./assets/createLucideIcon-CW2xpJ57.js">
-    <link rel="modulepreload" crossorigin href="./assets/check-CrAQug3q.js">
-    <link rel="modulepreload" crossorigin href="./assets/select-D9lTzMzP.js">
-    <link rel="modulepreload" crossorigin href="./assets/tooltip-CvjcEpZC.js">
-    <link rel="modulepreload" crossorigin href="./assets/use-toast-Bzf3rpev.js">
-    <link rel="modulepreload" crossorigin href="./assets/_getTag-BWqNuuwU.js">
-    <link rel="modulepreload" crossorigin href="./assets/_baseIsEqual-Cz9Tt_-E.js">
-    <link rel="modulepreload" crossorigin href="./assets/useEvent-DlWF5OMa.js">
-    <link rel="modulepreload" crossorigin href="./assets/invariant-C6yE60hi.js">
-    <link rel="modulepreload" crossorigin href="./assets/_baseFor-Duhs3RiJ.js">
-    <link rel="modulepreload" crossorigin href="./assets/merge-BBX6ug-N.js">
-    <link rel="modulepreload" crossorigin href="./assets/zod-Cg4WLWh2.js">
-    <link rel="modulepreload" crossorigin href="./assets/utils-pfqq9IdB.js">
-    <link rel="modulepreload" crossorigin href="./assets/constants-Bkp4R3bQ.js">
-    <link rel="modulepreload" crossorigin href="./assets/Deferred-DzyBMRsy.js">
-    <link rel="modulepreload" crossorigin href="./assets/config-D6nhy4FA.js">
-    <link rel="modulepreload" crossorigin href="./assets/uuid-ClFZlR7U.js">
-    <link rel="modulepreload" crossorigin href="./assets/DeferredRequestRegistry-B3BENoUa.js">
-    <link rel="modulepreload" crossorigin href="./assets/requests-C0HaHO6a.js">
-    <link rel="modulepreload" crossorigin href="./assets/isSymbol-BGkTcW3U.js">
-    <link rel="modulepreload" crossorigin href="./assets/toString-DlRqgfqz.js">
-    <link rel="modulepreload" crossorigin href="./assets/_hasUnicode-zBEpxwYe.js">
-    <link rel="modulepreload" crossorigin href="./assets/useLifecycle-CmDXEyIC.js">
-    <link rel="modulepreload" crossorigin href="./assets/useNonce-EAuSVK-5.js">
-    <link rel="modulepreload" crossorigin href="./assets/useTheme-CNj0G_ol.js">
-    <link rel="modulepreload" crossorigin href="./assets/once-CTiSlR1m.js">
-    <link rel="modulepreload" crossorigin href="./assets/capabilities-BmAOeMOK.js">
-    <link rel="modulepreload" crossorigin href="./assets/createReducer-DDa-hVe3.js">
-    <link rel="modulepreload" crossorigin href="./assets/dist-CAcX026F.js">
-    <link rel="modulepreload" crossorigin href="./assets/dist-DKNOF5xd.js">
-    <link rel="modulepreload" crossorigin href="./assets/dist-CI6_zMIl.js">
-    <link rel="modulepreload" crossorigin href="./assets/dist-BVf1IY4_.js">
-    <link rel="modulepreload" crossorigin href="./assets/dist-Cq_4nPfh.js">
-    <link rel="modulepreload" crossorigin href="./assets/dist-CVj-_Iiz.js">
-    <link rel="modulepreload" crossorigin href="./assets/dist-HGZzCB0y.js">
-    <link rel="modulepreload" crossorigin href="./assets/dist-RKnr9SNh.js">
-    <link rel="modulepreload" crossorigin href="./assets/dist-BuhT82Xx.js">
-    <link rel="modulepreload" crossorigin href="./assets/stex-0ac7Aukl.js">
-    <link rel="modulepreload" crossorigin href="./assets/toDate-5JckKRQn.js">
-    <link rel="modulepreload" crossorigin href="./assets/cjs-Bj40p_Np.js">
-    <link rel="modulepreload" crossorigin href="./assets/_arrayReduce-bZBYsK-u.js">
-    <link rel="modulepreload" crossorigin href="./assets/type-BdyvjzTI.js">
-    <link rel="modulepreload" crossorigin href="./assets/_baseProperty-DuoFhI7N.js">
-    <link rel="modulepreload" crossorigin href="./assets/now-6sUe0ZdD.js">
-    <link rel="modulepreload" crossorigin href="./assets/debounce-BbFlGgjv.js">
-    <link rel="modulepreload" crossorigin href="./assets/toInteger-CDcO32Gx.js">
-    <link rel="modulepreload" crossorigin href="./assets/database-zap-CaVvnK_o.js">
-    <link rel="modulepreload" crossorigin href="./assets/main-CwSdzVhm.js">
-    <link rel="modulepreload" crossorigin href="./assets/cells-CpvLRFsM.js">
-    <link rel="modulepreload" crossorigin href="./assets/ErrorBoundary-C7JBxSzd.js">
-    <link rel="modulepreload" crossorigin href="./assets/kbd-Czc5z_04.js">
-    <link rel="modulepreload" crossorigin href="./assets/useInstallPackage-RldLPyJs.js">
-    <link rel="modulepreload" crossorigin href="./assets/alert-dialog-jcHA5geR.js">
-    <link rel="modulepreload" crossorigin href="./assets/dialog-CF5DtF1E.js">
-    <link rel="modulepreload" crossorigin href="./assets/useDebounce-em3gna-v.js">
-    <link rel="modulepreload" crossorigin href="./assets/numbers-C9_R_vlY.js">
-    <link rel="modulepreload" crossorigin href="./assets/SSRProvider-DD7JA3RM.js">
-    <link rel="modulepreload" crossorigin href="./assets/context-DHfVoQfl.js">
-    <link rel="modulepreload" crossorigin href="./assets/useNumberFormatter-FoXhpyAb.js">
-    <link rel="modulepreload" crossorigin href="./assets/usePress-DTwIUo40.js">
-    <link rel="modulepreload" crossorigin href="./assets/input-B80Yt1uu.js">
-    <link rel="modulepreload" crossorigin href="./assets/ImperativeModal-DVhvP4lH.js">
-    <link rel="modulepreload" crossorigin href="./assets/cell-link-Dz1jd8Ir.js">
-    <link rel="modulepreload" crossorigin href="./assets/multi-map-CQd4MZr5.js">
-    <link rel="modulepreload" crossorigin href="./assets/alert-BEdExd6A.js">
-    <link rel="modulepreload" crossorigin href="./assets/chevron-right-CqEd11Di.js">
-    <link rel="modulepreload" crossorigin href="./assets/dropdown-menu-BP4_BZLr.js">
-    <link rel="modulepreload" crossorigin href="./assets/links-DNmjkr65.js">
-    <link rel="modulepreload" crossorigin href="./assets/datasource-Bm5VLYk2.js">
-    <link rel="modulepreload" crossorigin href="./assets/state-CJMywDNY.js">
-    <link rel="modulepreload" crossorigin href="./assets/MarimoErrorOutput-By2cOynM.js">
-    <link rel="modulepreload" crossorigin href="./assets/copy-DRhpWiOq.js">
-    <link rel="modulepreload" crossorigin href="./assets/copy-gBVL4NN-.js">
-    <link rel="modulepreload" crossorigin href="./assets/copy-icon-jWsqdLn1.js">
-    <link rel="modulepreload" crossorigin href="./assets/spinner-C1czjtp7.js">
-    <link rel="modulepreload" crossorigin href="./assets/es-Biy2OCfF.js">
-    <link rel="modulepreload" crossorigin href="./assets/focus-DmVMvj8M.js">
-    <link rel="modulepreload" crossorigin href="./assets/LazyAnyLanguageCodeMirror-Cp2punaU.js">
-    <link rel="modulepreload" crossorigin href="./assets/katex-AwOI3EvM.js">
-    <link rel="modulepreload" crossorigin href="./assets/marked.esm-CHnOtnr3.js">
-    <link rel="modulepreload" crossorigin href="./assets/chunk-OGVTOU66-CjNLT2C3.js">
-    <link rel="modulepreload" crossorigin href="./assets/markdown-renderer-ueIadUZx.js">
-    <link rel="modulepreload" crossorigin href="./assets/dist-Dg7UO_Vw.js">
-    <link rel="modulepreload" crossorigin href="./assets/command-CiJW14cR.js">
-    <link rel="modulepreload" crossorigin href="./assets/popover-DtnzNVk-.js">
-    <link rel="modulepreload" crossorigin href="./assets/useRunCells-Cm_P3BT1.js">
-    <link rel="modulepreload" crossorigin href="./assets/mode-wovPGH9p.js">
-    <link rel="modulepreload" crossorigin href="./assets/purify.es-N-2faAGj.js">
-    <link rel="modulepreload" crossorigin href="./assets/RenderHTML-B8p715zK.js">
-    <link rel="modulepreload" crossorigin href="./assets/table--_20dwBZ.js">
-    <link rel="modulepreload" crossorigin href="./assets/tabs-Ctk4D03n.js">
-    <link rel="modulepreload" crossorigin href="./assets/useAsyncData-BJJJOr9W.js">
-    <link rel="modulepreload" crossorigin href="./assets/useIframeCapabilities-CU-WWxnz.js">
-    <link rel="modulepreload" crossorigin href="./assets/error-banner-DvT0IGDZ.js">
-    <link rel="modulepreload" crossorigin href="./assets/formats-B9CrBoaO.js">
-    <link rel="modulepreload" crossorigin href="./assets/en-US-DhMN8sxe.js">
-    <link rel="modulepreload" crossorigin href="./assets/isValid-DhzaK-Y1.js">
-    <link rel="modulepreload" crossorigin href="./assets/dates-CdsE1R40.js">
-    <link rel="modulepreload" crossorigin href="./assets/download-CcAOzx6T.js">
-    <link rel="modulepreload" crossorigin href="./assets/maps-s2pQkyf5.js">
-    <link rel="modulepreload" crossorigin href="./assets/extends-B9D0JO9U.js">
-    <link rel="modulepreload" crossorigin href="./assets/emotion-is-prop-valid.esm-lG8j6oqk.js">
-    <link rel="modulepreload" crossorigin href="./assets/useDateFormatter-DsANziQR.js">
-    <link rel="modulepreload" crossorigin href="./assets/range-sshwVRcP.js">
-    <link rel="modulepreload" crossorigin href="./assets/capitalize-DQeWKRGx.js">
-    <link rel="modulepreload" crossorigin href="./assets/table-BLx7B_us.js">
-    <link rel="modulepreload" crossorigin href="./assets/JsonOutput-aB5dKsM0.js">
-    <link rel="modulepreload" crossorigin href="./assets/file-BnFXtaZZ.js">
-    <link rel="modulepreload" crossorigin href="./assets/play-BJDBXApx.js">
-    <link rel="modulepreload" crossorigin href="./assets/chat-components-ZPMBgudd.js">
-    <link rel="modulepreload" crossorigin href="./assets/isEmpty-DIxUV1UR.js">
-    <link rel="modulepreload" crossorigin href="./assets/circle-check-big-OIMTUpe6.js">
-    <link rel="modulepreload" crossorigin href="./assets/chat-display-Bru4OSNG.js">
-    <link rel="modulepreload" crossorigin href="./assets/ai-model-dropdown-BmUQTAgw.js">
-    <link rel="modulepreload" crossorigin href="./assets/renderShortcut-eU5Hsfml.js">
-    <link rel="modulepreload" crossorigin href="./assets/useDeleteCell-DMZ3UAH-.js">
-    <link rel="modulepreload" crossorigin href="./assets/icons-D4lB4En9.js">
-    <link rel="modulepreload" crossorigin href="./assets/process-output-BbPyu6EM.js">
-    <link rel="modulepreload" crossorigin href="./assets/blob-Dg_vNTSs.js">
-    <link rel="modulepreload" crossorigin href="./assets/objectWithoutPropertiesLoose-CboCOq4o.js">
-    <link rel="modulepreload" crossorigin href="./assets/esm-B3JckBtM.js">
-    <link rel="modulepreload" crossorigin href="./assets/add-cell-with-ai-DIVGdu6r.js">
-    <link rel="modulepreload" crossorigin href="./assets/chart-no-axes-column-D42sFB6d.js">
-    <link rel="modulepreload" crossorigin href="./assets/square-function-DxXFdbn8.js">
-    <link rel="modulepreload" crossorigin href="./assets/spec-qp_XZeSS.js">
-    <link rel="modulepreload" crossorigin href="./assets/column-preview-DtmhBN9V.js">
-    <link rel="modulepreload" crossorigin href="./assets/switch-D8i8UxCP.js">
-    <link rel="modulepreload" crossorigin href="./assets/toggle-G1t0cQyf.js">
-    <link rel="modulepreload" crossorigin href="./assets/globals-h0vQaXwS.js">
-    <link rel="modulepreload" crossorigin href="./assets/share-CXQVxivL.js">
-    <link rel="modulepreload" crossorigin href="./assets/memoize-DN0TMY36.js">
-    <link rel="modulepreload" crossorigin href="./assets/get-CyLJYAfP.js">
-    <link rel="modulepreload" crossorigin href="./assets/_baseSet-6FYvpjrm.js">
-    <link rel="modulepreload" crossorigin href="./assets/react-resizable-panels.browser.esm-BqxQegSf.js">
-    <link rel="modulepreload" crossorigin href="./assets/utilities.esm-DvUjESxl.js">
-    <link rel="modulepreload" crossorigin href="./assets/floating-outline-DBJNk57_.js">
-    <link rel="modulepreload" crossorigin href="./assets/useAddCell-Cc3-yOhX.js">
-    <link rel="modulepreload" crossorigin href="./assets/eye-off-D9zAYqG9.js">
-    <link rel="modulepreload" crossorigin href="./assets/plus-CHesBJpY.js">
-    <link rel="modulepreload" crossorigin href="./assets/readonly-python-code-CoXhoNRa.js">
-    <link rel="modulepreload" crossorigin href="./assets/file-video-camera-CZUg-nFA.js">
-    <link rel="modulepreload" crossorigin href="./assets/types-DJ8nLAfz.js">
-    <link rel="modulepreload" crossorigin href="./assets/label-CNZLffHW.js">
-    <link rel="modulepreload" crossorigin href="./assets/textarea-DfnWQ2d8.js">
-    <link rel="modulepreload" crossorigin href="./assets/refresh-ccw-DbW1_PHb.js">
-    <link rel="modulepreload" crossorigin href="./assets/trash-2-C-lF7BNB.js">
-    <link rel="modulepreload" crossorigin href="./assets/form-BlH9lWzg.js">
-    <link rel="modulepreload" crossorigin href="./assets/field-Clr_fqUr.js">
-    <link rel="modulepreload" crossorigin href="./assets/useBoolean-B_S7yTZz.js">
-    <link rel="modulepreload" crossorigin href="./assets/useDeepCompareMemoize-gzLRYatP.js">
-    <link rel="modulepreload" crossorigin href="./assets/types-B42u_5hF.js">
-    <link rel="modulepreload" crossorigin href="./assets/prop-types-C638SUfx.js">
-    <link rel="modulepreload" crossorigin href="./assets/es-FiXEquL2.js">
-    <link rel="modulepreload" crossorigin href="./assets/VisuallyHidden-B9t3FhTP.js">
-    <link rel="modulepreload" crossorigin href="./assets/hasIn-DydgU7lx.js">
-    <link rel="modulepreload" crossorigin href="./assets/_baseFlatten-CLPh0yMf.js">
-    <link rel="modulepreload" crossorigin href="./assets/flatten-Buk63LQO.js">
-    <link rel="modulepreload" crossorigin href="./assets/pick-DeQioq0G.js">
-    <link rel="modulepreload" crossorigin href="./assets/code-xml-MBUyxNtK.js">
-    <link rel="modulepreload" crossorigin href="./assets/download-DobaYJPt.js">
-    <link rel="modulepreload" crossorigin href="./assets/house-CncUa_LL.js">
-    <link rel="modulepreload" crossorigin href="./assets/refresh-cw-Din9uFKE.js">
-    <link rel="modulepreload" crossorigin href="./assets/settings-MTlHVxz3.js">
-    <link rel="modulepreload" crossorigin href="./assets/square-leQTJTJJ.js">
-    <link rel="modulepreload" crossorigin href="./assets/triangle-alert-CbD0f2J6.js">
-    <link rel="modulepreload" crossorigin href="./assets/bundle.esm-B0Sy2M4C.js">
-    <link rel="stylesheet" crossorigin href="./assets/cells-jmgGt1lS.css">
-    <link rel="stylesheet" crossorigin href="./assets/markdown-renderer-DdDKmWlR.css">
-    <link rel="stylesheet" crossorigin href="./assets/JsonOutput-B7vuddcd.css">
-    <link rel="stylesheet" crossorigin href="./assets/index-DDc_1b-N.css">
-  <marimo-wasm hidden=""></marimo-wasm>
-    <script>
-        if (window.location.protocol === 'file:') {
-            alert('Warning: This file must be served by an HTTP server to function correctly.');
-        }
-    </script>
-    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joe Wallis - AF1204 Portfolio</title>
+    <link rel="icon" href="./favicon.ico">
     <style>
-        #save-button {
-            display: none !important;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        #filename-input {
-            display: none !important;
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        
+        .student-info {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .info-value {
+            color: #666;
+        }
+        
+        .description {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .features {
+            margin-top: 30px;
+            text-align: left;
+        }
+        
+        .features h3 {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-list li {
+            color: #555;
+            padding: 8px 0;
+            font-size: 14px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list li::before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
         }
     </style>
-    <marimo-code hidden="">%23%20%2F%2F%2F%20script%0A%23%20requires-python%20%3D%20%22%3E%3D3.13%22%0A%23%20dependencies%20%3D%20%5B%0A%23%20%20%20%20%20%22marimo%3E%3D0.19.0%22%2C%0A%23%20%20%20%20%20%22pandas%3E%3D2.3.3%22%2C%0A%23%20%20%20%20%20%22plotly%3E%3D6.5.1%22%2C%0A%23%20%20%20%20%20%22pyarrow%3E%3D22.0.0%22%2C%0A%23%20%20%20%20%20%22pyzmq%3E%3D27.1.0%22%2C%0A%23%20%5D%0A%23%20%2F%2F%2F%0A%0Aimport%20marimo%0A%0A__generated_with%20%3D%20%220.19.4%22%0Aapp%20%3D%20marimo.App()%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20---%0A%20%20%20%20%23%23%20%F0%9F%8E%93%20Personal%20Portfolio%20Webpage%0A%20%20%20%20Combine%20everything%20learned%20so%20far%20(e.g.%2C%20data%20loading%2C%20preparation%2C%20and%20visualization)%20into%20a%20multi-tabbed%20webpage%20featuring%20interactive%20chart%20and%20dashboard%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20import%20pandas%20as%20pd%0A%0A%20%20%20%20%23%20Require%20micropip%20to%20install%20packages%20in%20the%20WASM%20environment%0A%20%20%20%20import%20micropip%0A%20%20%20%20return%20micropip%2C%20mo%2C%20pd%0A%0A%0A%40app.cell%0Adef%20_(pd)%3A%0A%20%20%20%20%23%201%3A%20Setup%20%26%20Data%20Prep%0A%0A%20%20%20%20%23%20Get%20data%20ready%20for%20the%20dynamic%20webpage%0A%0A%20%20%20%20%23%20Note%3A%20The%20local-data-loading%20approach%20below%20does%20not%20work%20due%20to%20GitHub%20Pages%20compression%20issue%0A%20%20%20%20%23%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20%20%23%20Must%20place%20data%20file%20in%20subfolder%20'public'%20of%20the%20folder%20where%20the%20marimo%20notebook%20is%20located%0A%20%20%20%20%23%20(required%20to%20locate%20and%20include%20the%20data%20when%20exporting%20as%20html-wasm)%0A%20%20%20%20%23%20%0A%20%20%20%20%23filename%20%3D%20mo.notebook_location()%20%2F%20%22public%22%20%2F%20'sp500_ZScore_avgCoDebt.csv'%0A%20%20%20%20%23df_final%20%3D%20pd.read_csv(str(filename))%0A%0A%20%20%20%20%23%20Instead%2C%20use%20a%20raw%20gist%20URL%20approach%20to%20load%20the%20data%20(already%20hosted%20online)%20remotely%20%0A%20%20%20%20%23%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20%20csv_url%20%3D%20%22https%3A%2F%2Fgist.githubusercontent.com%2FDrAYim%2F80393243abdbb4bfe3b45fef58e8d3c8%2Fraw%2Facd66213efc7ae2c353ab913e58c694534ae90f7%2Fsp500_ZScore_avgCoDebt.csv%22%0A%0A%20%20%20%20df_final%20%3D%20pd.read_csv(csv_url)%0A%0A%20%20%20%20df_final%20%3D%20df_final.dropna(subset%3D%5B'AvgCost_of_Debt'%2C%20'Z_Score_lag'%2C%20'Sector_Key'%5D)%0A%20%20%20%20%23%20Filter%20outliers%20to%20reduce%20distortion%20in%20visualizations%0A%20%20%20%20df_final%20%3D%20df_final%5B(df_final%5B'AvgCost_of_Debt'%5D%20%3C%205)%5D%20%20%20%23%205%20means%20500%25%0A%20%20%20%20%23df_final%20%3D%20df_final%5B(df_final%5B'AvgCost_of_Debt'%5D%20%3E%200)%20%26%20(df_final%5B'Z_Score_lag'%5D%20%3C%2020)%5D%0A%20%20%20%20df_final%5B'Debt_Cost_Percent'%5D%20%3D%20df_final%5B'AvgCost_of_Debt'%5D%20*%20100%0A%20%20%20%20return%20(df_final%2C)%0A%0A%0A%40app.cell%0Adef%20_(df_final%2C%20mo)%3A%0A%20%20%20%20%23%202%3A%20Define%20the%20UI%20Controls%20(The%20%22Inputs%22)%0A%0A%20%20%20%20%23%20create%20the%20widgets%20here.%20In%20marimo%2C%20assigning%20them%20to%20a%20variable%20makes%20them%20available%20globally.%0A%0A%20%20%20%20%23%201.%20A%20Dropdown%20to%20select%20Sectors%0A%20%20%20%20all_sectors%20%3D%20sorted(df_final%5B'Sector_Key'%5D.unique().tolist())%0A%20%20%20%20sector_dropdown%20%3D%20mo.ui.multiselect(%0A%20%20%20%20%20%20%20%20options%3Dall_sectors%2C%0A%20%20%20%20%20%20%20%20value%3Dall_sectors%5B%3A3%5D%2C%20%23%20Default%20to%20first%203%0A%20%20%20%20%20%20%20%20label%3D%22Filter%20by%20Sector%22%2C%0A%20%20%20%20)%0A%0A%20%20%20%20%23%202.%20A%20Slider%20for%20Market%20Cap%20(Size%20of%20company)%0A%20%20%20%20%23%20Convert%20Market%20Cap%20to%20Billions%20for%20easier%20reading%0A%20%20%20%20df_final%5B'Market_Cap_B'%5D%20%3D%20df_final%5B'Market_Cap'%5D%20%2F%201e9%0A%20%20%20%20max_cap%20%3D%20int(df_final%5B'Market_Cap_B'%5D.max())%0A%0A%20%20%20%20cap_slider%20%3D%20mo.ui.slider(%0A%20%20%20%20%20%20%20%20start%3D0%2C%20%0A%20%20%20%20%20%20%20%20stop%3D200%2C%20%20%20%23%20int(0.05*max_cap)%2C%20%0A%20%20%20%20%20%20%20%20step%3D10%2C%20%0A%20%20%20%20%20%20%20%20value%3D0%2C%20%23%20initial%20value%0A%20%20%20%20%20%20%20%20label%3D%22Min%20Market%20Cap%20(%24%20Billions)%22%0A%20%20%20%20)%0A%20%20%20%20return%20cap_slider%2C%20sector_dropdown%0A%0A%0A%40app.cell%0Adef%20_(cap_slider%2C%20df_final%2C%20sector_dropdown)%3A%0A%20%20%20%20%23%203%3A%20The%20Filter%20Logic%20(Reactive%20Data)%0A%0A%20%20%20%20%23%20This%20cell%20re-runs%20automatically%20when%20the%20user%20changes%20the%20slider%20or%20dropdown%0A%0A%20%20%20%20%23%20Filter%20the%20dataframe%20based%20on%20the%20UI%20inputs%0A%20%20%20%20filtered_portfolio%20%3D%20df_final%5B%0A%20%20%20%20%20%20%20%20(df_final%5B'Sector_Key'%5D.isin(sector_dropdown.value))%20%26%0A%20%20%20%20%20%20%20%20(df_final%5B'Market_Cap_B'%5D%20%3E%3D%20cap_slider.value)%0A%20%20%20%20%5D%0A%0A%20%20%20%20%23%20Calculate%20a%20quick%20summary%20metric%0A%20%20%20%20count%20%3D%20len(filtered_portfolio)%0A%20%20%20%20return%20count%2C%20filtered_portfolio%0A%0A%0A%40app.cell%0Aasync%20def%20_(micropip)%3A%0A%20%20%20%20%23%20Await%20installation%20of%20plotly%20in%20the%20WASM%20environment%0A%20%20%20%20await%20micropip.install('plotly')%3B%0A%0A%20%20%20%20%23%20What%20does%20await%20do%20here%3F%20%0A%20%20%20%20%23%20It%20pauses%20execution%20of%20the%20code%20until%20the%20package%20is%20installed%2C%20%0A%20%20%20%20%23%20considering%20that%20installing%20a%20package%20is%20an%20asynchronous%20operation%20%0A%20%20%20%20%23%20(which%20means%20taking%20some%20time%20to%20complete)%0A%0A%20%20%20%20import%20plotly.express%20as%20px%0A%20%20%20%20return%20(px%2C)%0A%0A%0A%40app.cell%0Adef%20_(count%2C%20filtered_portfolio%2C%20mo%2C%20pd%2C%20px)%3A%0A%20%20%20%20%23%204%3A%20The%20Visualizations%0A%0A%20%20%20%20%23%20Create%20the%20plots%20based%20on%20the%20filtered%20data.%0A%0A%20%20%20%20%23%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20%20%23%20Plot%201%3A%20The%20Financial%20Analysis%20(Scatter)%0A%20%20%20%20fig_portfolio%20%3D%20px.scatter(%0A%20%20%20%20%20%20%20%20filtered_portfolio%2C%0A%20%20%20%20%20%20%20%20x%3D'Z_Score_lag'%2C%20%0A%20%20%20%20%20%20%20%20y%3D'Debt_Cost_Percent'%2C%0A%20%20%20%20%20%20%20%20color%3D'Sector_Key'%2C%0A%20%20%20%20%20%20%20%20size%3D'Market_Cap_B'%2C%0A%20%20%20%20%20%20%20%20hover_name%3D'Name'%2C%0A%20%20%20%20%20%20%20%20title%3Df%22Cost%20of%20Debt%20vs.%20Z-Score%20(%7Bcount%7D%20observations)%22%2C%0A%20%20%20%20%20%20%20%20labels%3D%7B'Z_Score_lag'%3A%20'Altman%20Z-Score%20(lagged)'%2C%20'Debt_Cost_Percent'%3A%20'Avg.%20Cost%20of%20Debt%20(%25)'%7D%2C%0A%20%20%20%20%20%20%20%20template%3D'plotly_white'%2C%0A%20%20%20%20%20%20%20%20height%3D500%0A%20%20%20%20)%0A%0A%20%20%20%20%23%20Add%20a%20vertical%20line%20for%20the%20%22Distress%22%20threshold%20(1.81)%0A%20%20%20%20fig_portfolio.add_vline(x%3D1.81%2C%20line_dash%3D%22dash%22%2C%20line_color%3D%22red%22%2C%20%0A%20%20%20%20%20%20%20%20annotation%3Ddict(%0A%20%20%20%20%20%20%20%20%20%20%20%20text%3D%22Distress%20Threshold%20(Z-Score%20%3D%201.81)%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20font%3Ddict(color%3D%22red%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20x%3D1.5%2C%20xref%3D%22x%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%23%20x%20is%20interpreted%20in%20the%20x-axis%20data%20coordinates%20(or%20category%20label)%0A%20%20%20%20%20%20%20%20%20%20%20%20y%3D0.98%2C%20yref%3D%22paper%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%23%20y%20is%20interpreted%20as%20a%20fraction%20of%20the%20plotting%20area%20(0%20%3D%20bottom%2C%201%20%3D%20top).%0A%20%20%20%20%20%20%20%20%20%20%20%20showarrow%3DFalse%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20yanchor%3D%22bottom%22%0A%20%20%20%20%20%20%20%20%20%20%20%20)%20%0A%20%20%20%20%20%20%20%20)%0A%0A%20%20%20%20%23%20Add%20a%20vertical%20line%20for%20the%20%22Safe%22%20threshold%20(2.99)%0A%20%20%20%20fig_portfolio.add_vline(x%3D2.99%2C%20line_dash%3D%22dash%22%2C%20line_color%3D%22green%22%2C%20%0A%20%20%20%20%20%20%20%20annotation%3Ddict(%0A%20%20%20%20%20%20%20%20%20%20%20%20text%3D%22Safe%20Threshold%20(Z-Score%20%3D%202.99)%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20font%3Ddict(color%3D%22green%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20x%3D3.10%2C%20xref%3D%22x%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20y%3D0.99%2C%20yref%3D%22paper%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20showarrow%3DFalse%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20yanchor%3D%22top%22%0A%20%20%20%20%20%20%20%20%20%20%20%20)%20%0A%20%20%20%20%20%20%20%20)%0A%0A%0A%20%20%20%20%23%20%23%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20%20%23%20%23%20Calculate%20regression%20line%20points%0A%20%20%20%20%23%20import%20numpy%20as%20np%0A%20%20%20%20%23%20%23%20use%20the%20same%20dataframe%20used%20for%20the%20scatter%20(df_clean)%20and%20plotted%20y%20(Debt_Cost_Percent)%0A%20%20%20%20%23%20%23%20%20%20after%20filtering%20out%20extreme%20outliers%20(with%20Debt_Cost_Percent%20%3E%3D%205%2C%20i.e.%2C%20500%25)%0A%20%20%20%20%23%20df_regline%20%3D%20filtered_portfolio%5B%0A%20%20%20%20%23%20%20%20%20(filtered_portfolio%5B'Debt_Cost_Percent'%5D%20%3C%205)%20%23%20Assuming%20decimal%20format%20(0.15%20%3D%2015%25)%0A%20%20%20%20%23%20%20%20%20%5D%0A%20%20%20%20%23%20%0A%20%20%20%20%23%20%23%20Only%20calculate%20regression%20if%20there%20are%20data%20points%0A%20%20%20%20%23%20if%20not%20df_regline.empty%3A%0A%20%20%20%20%23%20%20%20%20%20x%20%3D%20df_regline%5B'Z_Score_lag'%5D.astype(float)%0A%20%20%20%20%23%20%20%20%20%20y%20%3D%20df_regline%5B'Debt_Cost_Percent'%5D.astype(float)%0A%0A%20%20%20%20%23%20%20%20%20%20%23%20get%20slope%20%26%20intercept%0A%20%20%20%20%23%20%20%20%20%20slope%2C%20intercept%20%3D%20np.polyfit(x%2C%20y%2C%201)%0A%0A%20%20%20%20%23%20%20%20%20%20%23%20create%20x-range%20for%20a%20smooth%20line%0A%20%20%20%20%23%20%20%20%20%20x_line%20%3D%20np.linspace(x.min()%2C%20x.max()%2C%20100)%0A%20%20%20%20%23%20%20%20%20%20y_line%20%3D%20intercept%20%2B%20slope%20*%20x_line%0A%0A%20%20%20%20%23%20%20%20%20%20%23%20add%20regression%20line%20to%20existing%20fig%0A%20%20%20%20%23%20%20%20%20%20line_trace%20%3D%20px.line(x%3Dx_line%2C%20y%3Dy_line%23%2C%20labels%3D%7B'x'%3A'Z_Score_lag'%2C'y'%3A'Debt_Cost_Percent'%7D%0A%20%20%20%20%23%20%20%20%20%20).data%5B0%5D%0A%20%20%20%20%23%20%20%20%20%20line_trace.update(line%3Ddict(width%3D0.5%2C%20color%3D'black'))%0A%0A%20%20%20%20%23%20%20%20%20%20fig_portfolio.add_trace(line_trace)%0A%20%20%20%20%23%20%23%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%0A%20%20%20%20%23%20Wrap%20the%20plot%20in%20a%20marimo%20UI%20element%0A%20%20%20%20chart_element%20%3D%20mo.ui.plotly(fig_portfolio)%0A%0A%0A%20%20%20%20%23%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20%20%23%20Plot%202%3A%20Personal%20Travel%20Map%20(Hardcoded%20demo%20data%20for%20the%20'Hobbies'%20tab)%0A%20%20%20%20%23%20This%20simulates%20travel%20history%20data%20%20%0A%20%20%20%20travel_data%20%3D%20pd.DataFrame(%7B%0A%20%20%20%20%20%20%20%20'City'%3A%20%5B'London'%2C%20'New%20York'%2C%20'Tokyo'%2C%20'Sydney'%2C%20'Paris'%5D%2C%0A%20%20%20%20%20%20%20%20'Lat'%3A%20%5B51.5%2C%2040.7%2C%2035.6%2C%20-33.8%2C%2048.8%5D%2C%0A%20%20%20%20%20%20%20%20'Lon'%3A%20%5B-0.1%2C%20-74.0%2C%20139.6%2C%20151.2%2C%202.3%5D%2C%0A%20%20%20%20%20%20%20%20'Visit_Year_str'%3A%20%5B'2022'%2C%20'2023'%2C%20'2024'%2C%20'2021'%2C%20'2023'%5D%0A%20%20%20%20%7D)%0A%0A%20%20%20%20years%20%3D%20sorted(travel_data%5B'Visit_Year_str'%5D.unique()%2C%20key%3Dint)%20%20%23%20-%3E%20%5B'2021'%2C'2022'%2C'2023'%2C'2024'%5D%0A%0A%20%20%20%20fig_travel%20%3D%20px.scatter_geo(%0A%20%20%20%20%20%20%20%20travel_data%2C%0A%20%20%20%20%20%20%20%20lat%3D'Lat'%2C%20lon%3D'Lon'%2C%0A%20%20%20%20%20%20%20%20hover_name%3D'City'%2C%0A%20%20%20%20%20%20%20%20color%3D'Visit_Year_str'%2C%0A%20%20%20%20%20%20%20%20category_orders%3D%7B'Visit_Year_str'%3A%20years%7D%2C%0A%20%20%20%20%20%20%20%20color_discrete_sequence%3Dpx.colors.qualitative.Plotly%2C%0A%20%20%20%20%20%20%20%20projection%3D%22natural%20earth%22%2C%0A%20%20%20%20%20%20%20%20title%3D%22My%20Travel%20Footprint%22%2C%0A%20%20%20%20%20%20%20%20%23template%3D'plotly_white'%2C%0A%20%20%20%20%20%20%20%20labels%3D%7B'Visit_Year_str'%3A%20'Visit%20Year'%7D%0A%20%20%20%20)%0A%0A%20%20%20%20fig_travel.update_traces(marker%3Ddict(size%3D12))%3B%20%23%20use%20trailing%20semicolon%20to%20suppress%20output%0A%20%20%20%20return%20chart_element%2C%20fig_travel%0A%0A%0A%40app.cell%0Adef%20_(cap_slider%2C%20chart_element%2C%20fig_travel%2C%20mo%2C%20sector_dropdown)%3A%0A%20%20%20%20%23%205%3A%20The%20%22Portfolio%22%20Layout%20(a%20Multi-Tab%20Webpage)%0A%0A%20%20%20%20%23%20Combine%20everything%20into%20a%20polished%2C%20tabbed%20interface%20using%20Markdown%20and%20mo.ui.tabs.%0A%0A%20%20%20%20%23%20Define%20the%20content%20for%20each%20tab%0A%0A%20%20%20%20%23%20---%20Tab%201%3A%20CV%20%2F%20Profile%20---%0A%20%20%20%20%23%20Using%20standard%20Markdown%20for%20formatting%0A%20%20%20%20tab_cv%20%3D%20mo.md(%0A%20%20%20%20%20%20%20%20%22%22%22%0A%20%20%20%20%20%20%20%20%23%23%23%20Aspiring%20Financial%20Analyst%20%7C%20Data%20Science%20Enthusiast%0A%0A%20%20%20%20%20%20%20%20**Summary%3A**%0A%20%20%20%20%20%20%20%20-%20Passionate%20about%20uncovering%20market%20insights%20using%20modern%20data%20tools%20like%20Python%2C%20Marimo%2C%20and%20Plotly.%20%0A%20%20%20%20%20%20%20%20-%20Eager%20to%20apply%20analytical%20skills%20to%20real-world%20financial%20challenges.%0A%0A%20%20%20%20%20%20%20%20**Education%3A**%0A%20%20%20%20%20%20%20%20*%20%20%20**BSc%20Accounting%20%26%20Finance**%2C%20Bayes%20Business%20School%20(2025%20-%20Present)%0A%20%20%20%20%20%20%20%20*%20%20%20*Relevant%20Modules%3A*%20Introduction%20to%20Data%20Science%20and%20AI%20Tools%2C%20Financial%20Accounting.%0A%0A%20%20%20%20%20%20%20%20**Skills%3A**%0A%20%20%20%20%20%20%20%20*%20%20%20%F0%9F%90%8D%20Python%20Programming%0A%20%20%20%20%20%20%20%20*%20%20%20%F0%9F%93%8A%20Data%20Visualization%0A%20%20%20%20%20%20%20%20*%20%20%20%F0%9F%93%89%20Financial%20Modeling%0A%20%20%20%20%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%0A%0A%20%20%20%20%23%20---%20Tab%202%3A%20The%20Interactive%20Analysis%20(Inputs%20%2B%20Plot)%20---%0A%20%20%20%20%23%20Vertically%20stack%20the%20inputs%20and%20the%20chart%0A%20%20%20%20tab_data_content%20%3D%20mo.vstack(%5B%0A%20%20%20%20%20%20%20%20mo.md(%22%23%23%20%F0%9F%93%8A%20Interactive%20Credit%20Risk%20Analyzer%22)%2C%0A%20%20%20%20%20%20%20%20mo.callout(mo.md(%22Use%20the%20filters%20below%20to%20explore%20the%20relationship%20between%20Borrowing%20Costs%20and%20Credit%20Risk.%22)%2C%20kind%3D%22info%22)%2C%0A%20%20%20%20%20%20%20%20mo.hstack(%5Bsector_dropdown%2C%20cap_slider%5D%2C%20justify%3D%22center%22%2C%20gap%3D2)%2C%0A%20%20%20%20%20%20%20%20chart_element%0A%20%20%20%20%5D)%0A%0A%0A%20%20%20%20%23%20---%20Tab%203%3A%20Hobbies%20%26%20Interests%20---%0A%20%20%20%20%23%20Combining%20text%20and%20the%20travel%20map%0A%20%20%20%20tab_personal%20%3D%20mo.vstack(%5B%0A%20%20%20%20%20%20%20%20mo.md(%22%23%23%20%F0%9F%8C%8D%20My%20Hobbies%3A%20Travel%20%26%20Photography%22)%2C%0A%20%20%20%20%20%20%20%20mo.md(%22When%20I'm%20not%20analyzing%20company%20financials%2C%20I%20love%20exploring%20the%20world.%22)%2C%0A%20%20%20%20%20%20%20%20mo.ui.plotly(fig_travel)%0A%20%20%20%20%5D)%0A%0A%20%20%20%20return%20tab_cv%2C%20tab_data_content%2C%20tab_personal%0A%0A%0A%40app.cell%0Adef%20_(mo%2C%20tab_cv%2C%20tab_data_content%2C%20tab_personal)%3A%0A%20%20%20%20%23%206%3A%20Assemble%20and%20display%20the%20multi-tab%20webpage%0A%0A%20%20%20%20%23%20This%20creates%20the%20actual%20clickable%20menu%0A%20%20%20%20app_tabs%20%3D%20mo.ui.tabs(%7B%0A%20%20%20%20%20%20%20%20%22%F0%9F%93%84%20About%20Me%22%3A%20tab_cv%2C%0A%20%20%20%20%20%20%20%20%22%F0%9F%93%8A%20Passion%20Projects%22%3A%20tab_data_content%2C%20%0A%20%20%20%20%20%20%20%20%22%E2%9C%88%EF%B8%8F%20Personal%20Interests%22%3A%20tab_personal%0A%20%20%20%20%7D)%0A%0A%20%20%20%20%23%20Display%20the%20final%20app%0A%20%20%20%20mo.md(f%22%22%22%0A%20%20%20%20%23%20**Jane%20Doe**%20%0A%20%20%20%20---%0A%20%20%20%20%7Bapp_tabs%7D%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
-  <body>
-    <div id="root"></div>
-    <!-- This is a portal for the data editor to render in -->
-    <div id="portal" data-testid="glide-portal" style="position: fixed; left: 0; top: 0; z-index: 9999"></div>
-    <script data-marimo="true">
-      window.__MARIMO_MOUNT_CONFIG__ = {
-            "filename": "notebook.py",
-            "mode": "read",
-            "version": "0.19.4",
-            "serverToken": "unused",
-            "config": {"ai": {"custom_providers": {}, "models": {"custom_models": [], "displayed_models": []}}, "completion": {"activate_on_typing": true, "copilot": false, "signature_hint_on_typing": false}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": true, "theme": "light"}, "formatting": {"line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "mcp": {"mcpServers": {}, "presets": []}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "reactive_tests": true, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"browser": "default", "follow_symlink": false}, "snippets": {"custom_paths": [], "include_default_snippets": true}},
-            "configOverrides": {},
-            "appConfig": {"sql_output": "auto", "width": "compact"},
-            "view": {"showAppCode": false},
-            "notebook": null,
-            "session": null,
-            "runtimeConfig": null,
-        };
-    </script>
-  </body>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Joe Wallis Portfolio</h1>
+        <p class="subtitle">AF1204 Individual Coursework</p>
+        
+        <div class="student-info">
+            <div class="info-row">
+                <span class="info-label">Student Name:</span>
+                <span class="info-value">Joe Wallis</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Student ID:</span>
+                <span class="info-value">250013263</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Course:</span>
+                <span class="info-value">AF1204 Financial Data Analysis</span>
+            </div>
+        </div>
+        
+        <p class="description">
+            This interactive portfolio showcases an in-depth analysis of S&P 500 companies using the Altman Z-Score financial metric combined with detailed cost of debt analysis. The dashboard provides dynamic filtering and visualization of corporate financial health indicators.
+        </p>
+        
+        <a href="./portfolio.html" class="cta-button">View Interactive Dashboard →</a>
+        
+        <div class="features">
+            <h3>Dashboard Features:</h3>
+            <ul class="feature-list">
+                <li>Altman Z-Score vs. Debt Cost Analysis</li>
+                <li>Interactive sector filtering and market cap analysis</li>
+                <li>Top companies ranking by market capitalization</li>
+                <li>Sector comparison metrics</li>
+                <li>Detailed data tables with financial metrics</li>
+                <li>Real-time calculations and aggregations</li>
+            </ul>
+        </div>
+        
+        <footer>
+            <p>Generated with Python, Pandas, Plotly, and Marimo</p>
+        </footer>
+    </div>
+</body>
 </html>
