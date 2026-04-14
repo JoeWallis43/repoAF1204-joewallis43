@@ -219,3 +219,144 @@ def _(filtered_portfolio, mo):
         mo.ui.table(display_df)
     else:
         mo.md("No data matches the selected filters")
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ---
+    ### 📊 Additional Visualizations
+    """)
+
+
+@app.cell
+def _(filtered_portfolio, px):
+    # Pie chart: Market Cap by Sector
+    sector_market_cap = filtered_portfolio.groupby('Sector_Key')['Market_Cap_B'].sum().reset_index()
+    
+    fig_pie = px.pie(
+        sector_market_cap,
+        values='Market_Cap_B',
+        names='Sector_Key',
+        title="Market Cap Distribution by Sector",
+        template='plotly_white',
+        height=500,
+        width=800
+    )
+    
+    return fig_pie
+
+
+@app.cell
+def _(filtered_portfolio, px):
+    # Histogram: Z-Score Distribution
+    fig_zscore_hist = px.histogram(
+        filtered_portfolio,
+        x='Z_Score_lag',
+        nbins=30,
+        title="Distribution of Altman Z-Scores",
+        labels={'Z_Score_lag': 'Z-Score', 'count': 'Frequency'},
+        template='plotly_white',
+        height=500,
+        width=900
+    )
+    
+    # Add distress zone annotations
+    fig_zscore_hist.add_vline(x=1.81, line_dash="dash", line_color="red", annotation_text="Distress Zone")
+    fig_zscore_hist.add_vline(x=2.99, line_dash="dash", line_color="green", annotation_text="Safe Zone")
+    
+    return fig_zscore_hist
+
+
+@app.cell
+def _(filtered_portfolio, px):
+    # Box plot: Z-Score by Sector
+    fig_box = px.box(
+        filtered_portfolio,
+        x='Sector_Key',
+        y='Z_Score_lag',
+        title="Z-Score Distribution by Sector (Box Plot)",
+        labels={'Sector_Key': 'Sector', 'Z_Score_lag': 'Z-Score'},
+        template='plotly_white',
+        height=500,
+        width=1000,
+        color='Sector_Key'
+    )
+    
+    return fig_box
+
+
+@app.cell
+def _(filtered_portfolio, px):
+    # Histogram: Debt Cost Distribution
+    fig_debt_hist = px.histogram(
+        filtered_portfolio,
+        x='Debt_Cost_Percent',
+        nbins=25,
+        title="Distribution of Average Cost of Debt",
+        labels={'Debt_Cost_Percent': 'Avg Cost of Debt (%)', 'count': 'Frequency'},
+        template='plotly_white',
+        height=500,
+        width=900
+    )
+    
+    return fig_debt_hist
+
+
+@app.cell
+def _(filtered_portfolio, px):
+    # Scatter: Market Cap vs Z-Score (colored by debt cost)
+    fig_market_zscore = px.scatter(
+        filtered_portfolio,
+        x='Market_Cap_B',
+        y='Z_Score_lag',
+        color='Debt_Cost_Percent',
+        size='Debt_Cost_Percent',
+        hover_name='Name',
+        title="Market Cap vs. Z-Score (colored by Debt Cost)",
+        labels={
+            'Market_Cap_B': 'Market Cap ($B)',
+            'Z_Score_lag': 'Z-Score',
+            'Debt_Cost_Percent': 'Debt Cost (%)'
+        },
+        template='plotly_white',
+        height=600,
+        width=1000,
+        color_continuous_scale='RdYlGn_r'
+    )
+    
+    return fig_market_zscore
+
+
+@app.cell
+def _(filtered_portfolio, mo):
+    # Sector statistics breakdown
+    sector_analysis = filtered_portfolio.groupby('Sector_Key').agg({
+        'Name': 'count',
+        'Z_Score_lag': ['mean', 'min', 'max'],
+        'Debt_Cost_Percent': ['mean', 'min', 'max'],
+        'Market_Cap_B': 'sum'
+    }).round(2)
+    
+    sector_analysis.columns = ['Companies', 'Avg Z-Score', 'Min Z-Score', 'Max Z-Score', 
+                                'Avg Debt Cost %', 'Min Debt %', 'Max Debt %', 'Total Market Cap $B']
+    
+    mo.md(f"""
+    ### 📊 Sector Statistics
+    """)
+
+
+@app.cell
+def _(filtered_portfolio, mo):
+    # Sector statistics table
+    sector_analysis = filtered_portfolio.groupby('Sector_Key').agg({
+        'Name': 'count',
+        'Z_Score_lag': ['mean', 'min', 'max'],
+        'Debt_Cost_Percent': ['mean', 'min', 'max'],
+        'Market_Cap_B': 'sum'
+    }).round(2)
+    
+    sector_analysis.columns = ['Companies', 'Avg Z-Score', 'Min Z-Score', 'Max Z-Score', 
+                                'Avg Debt Cost %', 'Min Debt %', 'Max Debt %', 'Total Market Cap $B']
+    
+    mo.ui.table(sector_analysis.reset_index())
