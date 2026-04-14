@@ -329,19 +329,8 @@ def _(filtered_portfolio, px):
 
 
 @app.cell
-def _(filtered_portfolio, mo):
-    # Sector statistics breakdown
-    sector_analysis = filtered_portfolio.groupby('Sector_Key').agg({
-        'Name': 'count',
-        'Z_Score_lag': ['mean', 'min', 'max'],
-        'Debt_Cost_Percent': ['mean', 'min', 'max'],
-        'Market_Cap_B': 'sum'
-    }).round(2)
-    
-    sector_analysis.columns = ['Companies', 'Avg Z-Score', 'Min Z-Score', 'Max Z-Score', 
-                                'Avg Debt Cost %', 'Min Debt %', 'Max Debt %', 'Total Market Cap $B']
-    
-    mo.md(f"""
+def _(mo):
+    mo.md(r"""
     ### 📊 Sector Statistics
     """)
 
