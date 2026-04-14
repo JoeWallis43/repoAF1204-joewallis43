@@ -210,21 +210,55 @@ def _(mo):
     mo.md(r"""
     ---
     ### 📋 Data Table
-    View filtered data in table format below:
+    View filtered data in table format below.
+    Use the drill-down controls to focus on specific sectors.
     """)
 
 
 @app.cell
 def _(filtered_portfolio, mo):
-    # Display data table
-    if len(filtered_portfolio) > 0:
-        display_df = filtered_portfolio[
-            ['Name', 'Sector_Key', 'Z_Score_lag', 'Debt_Cost_Percent', 'Market_Cap_B']
-        ].round(2).sort_values('Market_Cap_B', ascending=False)
-        
-        mo.ui.table(display_df)
-    else:
+    # Drill-down controls for the data table
+    table_sectors = sorted(filtered_portfolio['Sector_Key'].unique().tolist())
+    table_sector_filter = mo.ui.multiselect(
+        options=table_sectors,
+        value=table_sectors,
+        label="🔎 Table sector drill-down",
+    )
+    table_rows = mo.ui.slider(
+        start=10,
+        stop=100,
+        step=10,
+        value=30,
+        label="📄 Rows to show",
+    )
+    return table_rows, table_sector_filter
+
+
+@app.cell
+def _(filtered_portfolio, mo, table_rows, table_sector_filter):
+    # Display drill-down data table
+    if len(filtered_portfolio) == 0:
         mo.md("No data matches the selected filters")
+        return
+
+    drilled_df = filtered_portfolio[
+        filtered_portfolio['Sector_Key'].isin(table_sector_filter.value)
+    ]
+
+    if len(drilled_df) == 0:
+        mo.md("No companies match the selected table sectors")
+        return
+
+    display_df = (
+        drilled_df[
+            ['Name', 'Sector_Key', 'Z_Score_lag', 'Debt_Cost_Percent', 'Market_Cap_B']
+        ]
+        .round(2)
+        .sort_values(['Sector_Key', 'Market_Cap_B'], ascending=[True, False])
+        .head(table_rows.value)
+    )
+
+    mo.ui.table(display_df)
 
 
 @app.cell
