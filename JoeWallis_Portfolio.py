@@ -28,7 +28,7 @@ def _(mo):
     - **Course:** First Year Accounting and Finance Student at Bayes Business School (City St Georges university of London)
     - **Location:** London, England
     - **Student ID:** 250013263
-    - **Email: Joe.wallis@bayes.city.ac.uk
+    - **Email:** Joe.wallis@bayes.city.ac.uk
     
     Interactive analysis of S&P 500 companies using Altman Z-Score and cost of debt metrics
     """)
@@ -344,14 +344,32 @@ def _(mo):
 @app.cell
 def _(filtered_portfolio, mo):
     # Sector statistics table
-    sector_analysis = filtered_portfolio.groupby('Sector_Key').agg({
-        'Name': 'count',
-        'Z_Score_lag': ['mean', 'min', 'max'],
-        'Debt_Cost_Percent': ['mean', 'min', 'max'],
-        'Market_Cap_B': 'sum'
-    }).round(2)
-    
-    sector_analysis.columns = ['Companies', 'Avg Z-Score', 'Min Z-Score', 'Max Z-Score', 
-                                'Avg Debt Cost %', 'Min Debt %', 'Max Debt %', 'Total Market Cap $B']
-    
-    mo.ui.table(sector_analysis.reset_index())
+    if filtered_portfolio.empty:
+        mo.md("No sector statistics to display. Adjust the filters to include at least one company.")
+        return
+
+    sector_analysis = (
+        filtered_portfolio.groupby('Sector_Key').agg(
+            Companies=('Name', 'count'),
+            Avg_Z_Score=('Z_Score_lag', 'mean'),
+            Median_Z_Score=('Z_Score_lag', 'median'),
+            Avg_Debt_Cost_Pct=('Debt_Cost_Percent', 'mean'),
+            Distress_Share_Pct=('Z_Score_lag', lambda s: (s < 1.81).mean() * 100),
+            Total_Market_Cap_B=('Market_Cap_B', 'sum'),
+        )
+        .round(2)
+        .sort_values(by=['Companies', 'Avg_Z_Score'], ascending=[False, False])
+        .reset_index()
+        .rename(
+            columns={
+                'Sector_Key': 'Sector',
+                'Avg_Z_Score': 'Avg Z-Score',
+                'Median_Z_Score': 'Median Z-Score',
+                'Avg_Debt_Cost_Pct': 'Avg Debt Cost %',
+                'Distress_Share_Pct': 'Distress Share % (Z < 1.81)',
+                'Total_Market_Cap_B': 'Total Market Cap ($B)',
+            }
+        )
+    )
+
+    mo.ui.table(sector_analysis)
