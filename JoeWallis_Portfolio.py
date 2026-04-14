@@ -22,7 +22,13 @@ def _(mo):
     # 📊 Joe Wallis - AF1204 Coursework Portfolio
     **S&P 500 Z-Score Analysis & Financial Metrics**
     
-    Student ID: 250013263
+    ## Personal Details
+    - **Name:** Joe Wallis
+    - **Age:** 20
+    - **Course:** First Year Accounting and Finance Student at Bayes Business School (City St Georges university of London)
+    - **Location:** London, England
+    - **Student ID:** 250013263
+    - **Email: Joe.wallis@bayes.city.ac.uk
     
     Interactive analysis of S&P 500 companies using Altman Z-Score and cost of debt metrics
     """)
