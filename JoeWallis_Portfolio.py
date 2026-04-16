@@ -21,7 +21,7 @@ def _(mo):
     ---
     # 📊 Joe Wallis - AF1204 Coursework Portfolio
     **S&P 500 Z-Score Analysis & Financial Metrics**
-    
+
     ## Personal Details
     - **Name:** Joe Wallis
     - **Age:** 20
@@ -29,7 +29,7 @@ def _(mo):
     - **Location:** London, England
     - **Student ID:** 250013263
     - **Email:** Joe.wallis@bayes.city.ac.uk
-    
+
     Interactive analysis of S&P 500 companies using Altman Z-Score and cost of debt metrics
     """)
     return
@@ -44,29 +44,29 @@ def _():
     # Require micropip to install packages in the WASM environment
     import micropip
 
-    return micropip, mo, pd, np
+    return micropip, mo, pd
 
 
 @app.cell
 def _(pd):
     # Load data from gist (remotely hosted)
     csv_url = "https://gist.githubusercontent.com/DrAYim/80393243abdbb4bfe3b45fef58e8d3c8/raw/ed5cfd9f210bf80cb59a5f420bf8f2b88a9c2dcd/sp500_ZScore_AvgCostofDebt.csv"
-    
+
     df_final = pd.read_csv(csv_url)
-    
+
     # Data cleaning
     df_final = df_final.dropna(subset=['AvgCost_of_Debt', 'Z_Score_lag', 'Sector_Key'])
     df_final = df_final[(df_final['AvgCost_of_Debt'] < 5)]   # Filter extreme outliers
     df_final['Debt_Cost_Percent'] = df_final['AvgCost_of_Debt'] * 100
     df_final['Market_Cap_B'] = df_final['Market_Cap'] / 1e9
-    
-    return df_final
+
+    return (df_final,)
 
 
 @app.cell
 def _(df_final, mo):
     # Create interactive filters
-    
+
     all_sectors = sorted(df_final['Sector_Key'].unique().tolist())
     sector_dropdown = mo.ui.multiselect(
         options=all_sectors,
@@ -81,8 +81,8 @@ def _(df_final, mo):
         value=0,
         label="💰 Min Market Cap ($ Billions)"
     )
-    
-    return sector_dropdown, cap_slider
+
+    return cap_slider, sector_dropdown
 
 
 @app.cell
@@ -92,23 +92,24 @@ def _(cap_slider, df_final, sector_dropdown):
         (df_final['Sector_Key'].isin(sector_dropdown.value)) &
         (df_final['Market_Cap_B'] >= cap_slider.value)
     ]
-    
+
     count = len(filtered_portfolio)
     avg_zscore = filtered_portfolio['Z_Score_lag'].mean() if count > 0 else 0
     avg_debt_cost = filtered_portfolio['Debt_Cost_Percent'].mean() if count > 0 else 0
-    
-    return filtered_portfolio, count, avg_zscore, avg_debt_cost
+
+    return count, filtered_portfolio
 
 
 @app.cell
 async def _(micropip):
     await micropip.install('plotly')
     import plotly.express as px
-    return px
+
+    return (px,)
 
 
 @app.cell
-def _(count, filtered_portfolio, mo, px):
+def _(count, filtered_portfolio, mo):
     # Summary metrics
     mo.md(f"""
     ### 📈 Analysis Summary
@@ -116,6 +117,7 @@ def _(count, filtered_portfolio, mo, px):
     - **Avg Z-Score**: {filtered_portfolio['Z_Score_lag'].mean():.2f}
     - **Avg Debt Cost**: {filtered_portfolio['Debt_Cost_Percent'].mean():.2f}%
     """)
+    return
 
 
 @app.cell
@@ -138,7 +140,7 @@ def _(count, filtered_portfolio, px):
         width=1000,
         height=600
     )
-    
+
     # Add distress threshold line
     fig_scatter.add_vline(
         x=1.81, 
@@ -147,7 +149,7 @@ def _(count, filtered_portfolio, px):
         annotation_text="Distress Zone (Z < 1.81)",
         annotation_position="bottom right"
     )
-    
+
     # Add safe threshold line
     fig_scatter.add_vline(
         x=2.99,
@@ -156,15 +158,15 @@ def _(count, filtered_portfolio, px):
         annotation_text="Safe Zone (Z > 2.99)",
         annotation_position="top right"
     )
-    
-    return fig_scatter
+
+    return
 
 
 @app.cell
-def _(filtered_portfolio, px, count):
+def _(count, filtered_portfolio, px):
     # Bar chart: Top 10 companies by market cap
     top_companies = filtered_portfolio.nlargest(10, 'Market_Cap_B')
-    
+
     fig_bar = px.bar(
         top_companies,
         x='Market_Cap_B',
@@ -177,8 +179,8 @@ def _(filtered_portfolio, px, count):
         width=1000
     )
     fig_bar.update_layout(yaxis={'categoryorder': 'total ascending'})
-    
-    return fig_bar
+
+    return
 
 
 @app.cell
@@ -190,7 +192,7 @@ def _(filtered_portfolio, px):
         'Name': 'count'
     }).reset_index()
     sector_stats.columns = ['Sector', 'Avg Z-Score', 'Avg Debt Cost %', 'Company Count']
-    
+
     fig_sector = px.bar(
         sector_stats,
         x='Sector',
@@ -201,8 +203,8 @@ def _(filtered_portfolio, px):
         height=500,
         width=1000
     )
-    
-    return fig_sector
+
+    return
 
 
 @app.cell
@@ -213,6 +215,7 @@ def _(mo):
     View filtered data in table format below.
     Use the drill-down controls to focus on specific sectors.
     """)
+    return
 
 
 @app.cell
@@ -231,6 +234,8 @@ def _(filtered_portfolio, mo):
         value=30,
         label="📄 Rows to show",
     )
+
+    mo.vstack([table_sector_filter, table_rows])
     return table_rows, table_sector_filter
 
 
@@ -238,27 +243,27 @@ def _(filtered_portfolio, mo):
 def _(filtered_portfolio, mo, table_rows, table_sector_filter):
     # Display drill-down data table
     if len(filtered_portfolio) == 0:
-        mo.md("No data matches the selected filters")
-        return
-
-    drilled_df = filtered_portfolio[
-        filtered_portfolio['Sector_Key'].isin(table_sector_filter.value)
-    ]
-
-    if len(drilled_df) == 0:
-        mo.md("No companies match the selected table sectors")
-        return
-
-    display_df = (
-        drilled_df[
-            ['Name', 'Sector_Key', 'Z_Score_lag', 'Debt_Cost_Percent', 'Market_Cap_B']
+        table_output = mo.md("No data matches the selected filters")
+    else:
+        drilled_df = filtered_portfolio[
+            filtered_portfolio['Sector_Key'].isin(table_sector_filter.value)
         ]
-        .round(2)
-        .sort_values(['Sector_Key', 'Market_Cap_B'], ascending=[True, False])
-        .head(table_rows.value)
-    )
 
-    mo.ui.table(display_df)
+        if len(drilled_df) == 0:
+            table_output = mo.md("No companies match the selected table sectors")
+        else:
+            display_df = (
+                drilled_df[
+                    ['Name', 'Sector_Key', 'Z_Score_lag', 'Debt_Cost_Percent', 'Market_Cap_B']
+                ]
+                .round(2)
+                .sort_values(['Sector_Key', 'Market_Cap_B'], ascending=[True, False])
+                .head(table_rows.value)
+            )
+            table_output = mo.ui.table(display_df)
+
+    table_output
+    return
 
 
 @app.cell
@@ -267,13 +272,14 @@ def _(mo):
     ---
     ### 📊 Additional Visualizations
     """)
+    return
 
 
 @app.cell
 def _(filtered_portfolio, px):
     # Pie chart: Market Cap by Sector
     sector_market_cap = filtered_portfolio.groupby('Sector_Key')['Market_Cap_B'].sum().reset_index()
-    
+
     fig_pie = px.pie(
         sector_market_cap,
         values='Market_Cap_B',
@@ -283,8 +289,8 @@ def _(filtered_portfolio, px):
         height=500,
         width=800
     )
-    
-    return fig_pie
+
+    return
 
 
 @app.cell
@@ -300,12 +306,12 @@ def _(filtered_portfolio, px):
         height=500,
         width=900
     )
-    
+
     # Add distress zone annotations
     fig_zscore_hist.add_vline(x=1.81, line_dash="dash", line_color="red", annotation_text="Distress Zone")
     fig_zscore_hist.add_vline(x=2.99, line_dash="dash", line_color="green", annotation_text="Safe Zone")
-    
-    return fig_zscore_hist
+
+    return
 
 
 @app.cell
@@ -322,8 +328,8 @@ def _(filtered_portfolio, px):
         width=1000,
         color='Sector_Key'
     )
-    
-    return fig_box
+
+    return
 
 
 @app.cell
@@ -339,8 +345,8 @@ def _(filtered_portfolio, px):
         height=500,
         width=900
     )
-    
-    return fig_debt_hist
+
+    return
 
 
 @app.cell
@@ -364,8 +370,8 @@ def _(filtered_portfolio, px):
         width=1000,
         color_continuous_scale='RdYlGn_r'
     )
-    
-    return fig_market_zscore
+
+    return
 
 
 @app.cell
@@ -373,37 +379,43 @@ def _(mo):
     mo.md(r"""
     ### 📊 Sector Statistics
     """)
+    return
 
 
 @app.cell
 def _(filtered_portfolio, mo):
     # Sector statistics table
     if filtered_portfolio.empty:
-        mo.md("No sector statistics to display. Adjust the filters to include at least one company.")
-        return
-
-    sector_analysis = (
-        filtered_portfolio.groupby('Sector_Key').agg(
-            Companies=('Name', 'count'),
-            Avg_Z_Score=('Z_Score_lag', 'mean'),
-            Median_Z_Score=('Z_Score_lag', 'median'),
-            Avg_Debt_Cost_Pct=('Debt_Cost_Percent', 'mean'),
-            Distress_Share_Pct=('Z_Score_lag', lambda s: (s < 1.81).mean() * 100),
-            Total_Market_Cap_B=('Market_Cap_B', 'sum'),
+        sector_table_output = mo.md("No sector statistics to display. Adjust the filters to include at least one company.")
+    else:
+        sector_analysis = (
+            filtered_portfolio.groupby('Sector_Key').agg(
+                Companies=('Name', 'count'),
+                Avg_Z_Score=('Z_Score_lag', 'mean'),
+                Median_Z_Score=('Z_Score_lag', 'median'),
+                Avg_Debt_Cost_Pct=('Debt_Cost_Percent', 'mean'),
+                Distress_Share_Pct=('Z_Score_lag', lambda s: (s < 1.81).mean() * 100),
+                Total_Market_Cap_B=('Market_Cap_B', 'sum'),
+            )
+            .round(2)
+            .sort_values(by=['Companies', 'Avg_Z_Score'], ascending=[False, False])
+            .reset_index()
+            .rename(
+                columns={
+                    'Sector_Key': 'Sector',
+                    'Avg_Z_Score': 'Avg Z-Score',
+                    'Median_Z_Score': 'Median Z-Score',
+                    'Avg_Debt_Cost_Pct': 'Avg Debt Cost %',
+                    'Distress_Share_Pct': 'Distress Share % (Z < 1.81)',
+                    'Total_Market_Cap_B': 'Total Market Cap ($B)',
+                }
+            )
         )
-        .round(2)
-        .sort_values(by=['Companies', 'Avg_Z_Score'], ascending=[False, False])
-        .reset_index()
-        .rename(
-            columns={
-                'Sector_Key': 'Sector',
-                'Avg_Z_Score': 'Avg Z-Score',
-                'Median_Z_Score': 'Median Z-Score',
-                'Avg_Debt_Cost_Pct': 'Avg Debt Cost %',
-                'Distress_Share_Pct': 'Distress Share % (Z < 1.81)',
-                'Total_Market_Cap_B': 'Total Market Cap ($B)',
-            }
-        )
-    )
+        sector_table_output = mo.ui.table(sector_analysis)
 
-    mo.ui.table(sector_analysis)
+    sector_table_output
+    return
+
+
+if __name__ == "__main__":
+    app.run()
