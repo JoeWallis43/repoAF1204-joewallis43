@@ -374,46 +374,37 @@ def _(filtered_portfolio, px):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ### 📊 Sector Statistics
+    ### 🔗 Correlation Analysis
     """)
     return
 
 
 @app.cell
-def _(filtered_portfolio, mo):
-    # Sector statistics table
-    if filtered_portfolio.empty:
-        sector_table_output = mo.md("No sector statistics to display. Adjust the filters to include at least one company.")
-    else:
-        sector_analysis = (
-            filtered_portfolio.groupby('Sector_Key').agg(
-                Companies=('Name', 'count'),
-                Avg_Z_Score=('Z_Score_lag', 'mean'),
-                Median_Z_Score=('Z_Score_lag', 'median'),
-                Avg_Debt_Cost_Pct=('Debt_Cost_Percent', 'mean'),
-                Distress_Share_Pct=('Z_Score_lag', lambda s: (s < 1.81).mean() * 100),
-                Total_Market_Cap_B=('Market_Cap_B', 'sum'),
-            )
-            .round(2)
-            .sort_values(by=['Companies', 'Avg_Z_Score'], ascending=[False, False])
-            .reset_index()
-            .rename(
-                columns={
-                    'Sector_Key': 'Sector',
-                    'Avg_Z_Score': 'Avg Z-Score',
-                    'Median_Z_Score': 'Median Z-Score',
-                    'Avg_Debt_Cost_Pct': 'Avg Debt Cost %',
-                    'Distress_Share_Pct': 'Distress Share % (Z < 1.81)',
-                    'Total_Market_Cap_B': 'Total Market Cap ($B)',
-                }
-            )
-        )
-        sector_table_output = mo.ui.table(sector_analysis)
+def _(filtered_portfolio, mo, px):
+    # Correlation heatmap for key financial metrics
+    corr_columns = ['Z_Score_lag', 'Debt_Cost_Percent', 'Market_Cap_B']
+    corr_df = filtered_portfolio[corr_columns].dropna()
 
-    sector_table_output
+    if len(corr_df) < 2:
+        corr_output = mo.md("Not enough data points for a correlation matrix after filtering.")
+    else:
+        corr_matrix = corr_df.corr()
+        fig_corr = px.imshow(
+            corr_matrix,
+            text_auto='.2f',
+            color_continuous_scale='RdBu',
+            zmin=-1,
+            zmax=1,
+            title='Correlation Matrix: Z-Score, Debt Cost, and Market Cap',
+            aspect='auto'
+        )
+        fig_corr.update_layout(width=900, height=500)
+        corr_output = fig_corr
+
+    corr_output
     return
 
 
