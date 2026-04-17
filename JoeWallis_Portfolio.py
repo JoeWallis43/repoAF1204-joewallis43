@@ -238,6 +238,7 @@ def _(count, filtered_portfolio, px):
         annotation_text="Safe Zone (Z > 2.99)",
         annotation_position="top right"
     )
+    fig_scatter
     return
 
 
@@ -258,6 +259,7 @@ def _(count, filtered_portfolio, px):
         width=1000
     )
     fig_bar.update_layout(yaxis={'categoryorder': 'total ascending'})
+    fig_bar
     return
 
 
@@ -281,6 +283,7 @@ def _(filtered_portfolio, px):
         height=500,
         width=1000
     )
+    fig_sector
     return
 
 
@@ -366,6 +369,7 @@ def _(filtered_portfolio, px):
         height=500,
         width=800
     )
+    fig_pie
     return
 
 
@@ -386,6 +390,7 @@ def _(filtered_portfolio, px):
     # Add distress zone annotations
     fig_zscore_hist.add_vline(x=1.81, line_dash="dash", line_color="red", annotation_text="Distress Zone")
     fig_zscore_hist.add_vline(x=2.99, line_dash="dash", line_color="green", annotation_text="Safe Zone")
+    fig_zscore_hist
     return
 
 
@@ -403,6 +408,7 @@ def _(filtered_portfolio, px):
         width=1000,
         color='Sector_Key'
     )
+    fig_box
     return
 
 
@@ -419,6 +425,7 @@ def _(filtered_portfolio, px):
         height=500,
         width=900
     )
+    fig_debt_hist
     return
 
 
@@ -443,6 +450,7 @@ def _(filtered_portfolio, px):
         width=1000,
         color_continuous_scale='RdYlGn_r'
     )
+    fig_market_zscore
     return
 
 
