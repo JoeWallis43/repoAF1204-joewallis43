@@ -356,20 +356,25 @@ def _(mo):
 
 
 @app.cell
-def _(filtered_portfolio, px):
+def _(filtered_portfolio, mo, px):
     # Pie chart: Market Cap by Sector
-    sector_market_cap = filtered_portfolio.groupby('Sector_Key')['Market_Cap_B'].sum().reset_index()
+    if filtered_portfolio.empty:
+        pie_output = mo.md("No data available for the pie chart. Adjust the filters above.")
+    else:
+        sector_market_cap = filtered_portfolio.groupby('Sector_Key')['Market_Cap_B'].sum().reset_index()
+        fig_pie = px.pie(
+            sector_market_cap,
+            values='Market_Cap_B',
+            names='Sector_Key',
+            title="Market Cap Distribution by Sector",
+            template='plotly_white',
+            height=520,
+            width=900,
+            hole=0.3
+        )
+        pie_output = fig_pie
 
-    fig_pie = px.pie(
-        sector_market_cap,
-        values='Market_Cap_B',
-        names='Sector_Key',
-        title="Market Cap Distribution by Sector",
-        template='plotly_white',
-        height=500,
-        width=800
-    )
-    fig_pie
+    pie_output
     return
 
 
