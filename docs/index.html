@@ -1,180 +1,288 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joe Wallis - AF1204 Portfolio</title>
-    <link rel="icon" href="./favicon.ico">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" href="./assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" href="./assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="./assets/Lora-VariableFont_wght-CZceb_kH.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Regular-Bam3NpBI.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Bold-C_DwAp7Z.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Regular-CEsLFVD9.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Medium-D5MAsWEG.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Bold-C6PDArdf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        const scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          const element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((_entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="{{ version }}" hidden></marimo-version>
+    <marimo-user-config data-config="{{ user_config }}" hidden></marimo-user-config>
+    <marimo-server-token data-token="{{ server_token }}" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>JoeWallis Portfolio</title>
+    <script type="module" crossorigin src="./assets/index-y6osgSWB.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-D2MJg03u.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-LvLJmgfZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-Bj1aDYRI.js">
+    <link rel="modulepreload" crossorigin href="./assets/compiler-runtime-B3qBwwSJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-Blw4afVn.js">
+    <link rel="modulepreload" crossorigin href="./assets/useEventListener-DGjKht0c.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-JieDVWC_.js">
+    <link rel="modulepreload" crossorigin href="./assets/precisionRound-CU2C3Vxx.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-BLne0bXb.js">
+    <link rel="modulepreload" crossorigin href="./assets/vega-loader.browser-DXARUlxo.js">
+    <link rel="modulepreload" crossorigin href="./assets/utils-BZwMGX81.js">
+    <link rel="modulepreload" crossorigin href="./assets/clsx-XrBBnd7s.js">
+    <link rel="modulepreload" crossorigin href="./assets/cn-DYvqRARy.js">
+    <link rel="modulepreload" crossorigin href="./assets/badge-CwbVR_sO.js">
+    <link rel="modulepreload" crossorigin href="./assets/button-COIw2x9i.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-dom-CSu739Rf.js">
+    <link rel="modulepreload" crossorigin href="./assets/fullscreen-k58KVlT-.js">
+    <link rel="modulepreload" crossorigin href="./assets/menu-items-Dtw5N98_.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-sZgjGm4S.js">
+    <link rel="modulepreload" crossorigin href="./assets/createLucideIcon-w-Qo9n0R.js">
+    <link rel="modulepreload" crossorigin href="./assets/check-B-sKate2.js">
+    <link rel="modulepreload" crossorigin href="./assets/x-Bv2rCglF.js">
+    <link rel="modulepreload" crossorigin href="./assets/select-BwwUWhww.js">
+    <link rel="modulepreload" crossorigin href="./assets/tooltip-DmqhBBs6.js">
+    <link rel="modulepreload" crossorigin href="./assets/use-toast-BDYuj3zG.js">
+    <link rel="modulepreload" crossorigin href="./assets/useEvent-D91BmmQi.js">
+    <link rel="modulepreload" crossorigin href="./assets/invariant-CkiqGLcK.js">
+    <link rel="modulepreload" crossorigin href="./assets/isObject-DvLSfCY5.js">
+    <link rel="modulepreload" crossorigin href="./assets/isArrayLikeObject-ODovYgPQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/merge-BOaDhCTH.js">
+    <link rel="modulepreload" crossorigin href="./assets/zod-H_cgTO0M.js">
+    <link rel="modulepreload" crossorigin href="./assets/utils-8btzWeZg.js">
+    <link rel="modulepreload" crossorigin href="./assets/Deferred-DxQeE5uh.js">
+    <link rel="modulepreload" crossorigin href="./assets/uuid-DXdzqzcr.js">
+    <link rel="modulepreload" crossorigin href="./assets/DeferredRequestRegistry-BLWK1eKa.js">
+    <link rel="modulepreload" crossorigin href="./assets/constants-tOPFFcLZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/session-DdnWW30b.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-DoZCLcOb.js">
+    <link rel="modulepreload" crossorigin href="./assets/requests-9-v2bhoi.js">
+    <link rel="modulepreload" crossorigin href="./assets/useLifecycle-N3bfh_O1.js">
+    <link rel="modulepreload" crossorigin href="./assets/useNonce-CbdaHKzX.js">
+    <link rel="modulepreload" crossorigin href="./assets/useTheme-DCDmxPD0.js">
+    <link rel="modulepreload" crossorigin href="./assets/arrays-DAC2orgH.js">
+    <link rel="modulepreload" crossorigin href="./assets/strings-pfr2N700.js">
+    <link rel="modulepreload" crossorigin href="./assets/once-hq2TLzOp.js">
+    <link rel="modulepreload" crossorigin href="./assets/capabilities-BmGdj50E.js">
+    <link rel="modulepreload" crossorigin href="./assets/createReducer-CYlwteGD.js">
+    <link rel="modulepreload" crossorigin href="./assets/paths-BzSgteR-.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-VwkX7yeV.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BNTOYRCs.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DZJfxwLb.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-CxquLoAZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-Dnlw22ji.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-4lB-oR9j.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BvlMLwcr.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-CgYlATe-.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BPkOpnKv.js">
+    <link rel="modulepreload" crossorigin href="./assets/stex-jWatZkll.js">
+    <link rel="modulepreload" crossorigin href="./assets/toDate-BGIVWsZ9.js">
+    <link rel="modulepreload" crossorigin href="./assets/purify.es-BFDc-_i_.js">
+    <link rel="modulepreload" crossorigin href="./assets/cjs-D5tzp-Y6.js">
+    <link rel="modulepreload" crossorigin href="./assets/isSymbol-BT6B8Bon.js">
+    <link rel="modulepreload" crossorigin href="./assets/toNumber-BvwE1TMv.js">
+    <link rel="modulepreload" crossorigin href="./assets/now-DNX1lT2d.js">
+    <link rel="modulepreload" crossorigin href="./assets/debounce-BbSyBDA8.js">
+    <link rel="modulepreload" crossorigin href="./assets/database-zap-BxfYZ6ML.js">
+    <link rel="modulepreload" crossorigin href="./assets/main-BNL5rxQw.js">
+    <link rel="modulepreload" crossorigin href="./assets/cells-BqYYXi6G.js">
+    <link rel="modulepreload" crossorigin href="./assets/ErrorBoundary-CxTq44MI.js">
+    <link rel="modulepreload" crossorigin href="./assets/kbd-BUtlbGdu.js">
+    <link rel="modulepreload" crossorigin href="./assets/useInstallPackage-CeM6oPsT.js">
+    <link rel="modulepreload" crossorigin href="./assets/alert-dialog-C2mTH3GM.js">
+    <link rel="modulepreload" crossorigin href="./assets/dialog-H-hXtEOq.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDebounce-LVL1r3-M.js">
+    <link rel="modulepreload" crossorigin href="./assets/numbers--nDjbAPa.js">
+    <link rel="modulepreload" crossorigin href="./assets/SSRProvider-D3zWcDme.js">
+    <link rel="modulepreload" crossorigin href="./assets/context-DGqo1TbK.js">
+    <link rel="modulepreload" crossorigin href="./assets/useNumberFormatter-wQU1z0W_.js">
+    <link rel="modulepreload" crossorigin href="./assets/usePress-BXMIcLWP.js">
+    <link rel="modulepreload" crossorigin href="./assets/input-DNCT6U6R.js">
+    <link rel="modulepreload" crossorigin href="./assets/ImperativeModal-hsPVDTG-.js">
+    <link rel="modulepreload" crossorigin href="./assets/cell-link-CRkrHl-y.js">
+    <link rel="modulepreload" crossorigin href="./assets/multi-map-MSuUqmbC.js">
+    <link rel="modulepreload" crossorigin href="./assets/alert-DF3HbVtk.js">
+    <link rel="modulepreload" crossorigin href="./assets/chevron-right-CgvDWFE3.js">
+    <link rel="modulepreload" crossorigin href="./assets/dropdown-menu-DrHAuMTb.js">
+    <link rel="modulepreload" crossorigin href="./assets/links-DOybeRem.js">
+    <link rel="modulepreload" crossorigin href="./assets/useRunCells-DFYAOTWd.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-Bizk-4hH.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-DFMsQ6MJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-icon-Ci08KCdY.js">
+    <link rel="modulepreload" crossorigin href="./assets/RenderHTML-CM3WMmA8.js">
+    <link rel="modulepreload" crossorigin href="./assets/datasource-COFRe84u.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-DPomuurt.js">
+    <link rel="modulepreload" crossorigin href="./assets/sparkles-B79Qf6ma.js">
+    <link rel="modulepreload" crossorigin href="./assets/MarimoErrorOutput-Bmp8DLLo.js">
+    <link rel="modulepreload" crossorigin href="./assets/spinner-C5wIpWgQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/html-to-image-DGqJ93hW.js">
+    <link rel="modulepreload" crossorigin href="./assets/focus-DzMo6UAI.js">
+    <link rel="modulepreload" crossorigin href="./assets/useAsyncData-aCoWDe-l.js">
+    <link rel="modulepreload" crossorigin href="./assets/LazyAnyLanguageCodeMirror-CsrwfW0n.js">
+    <link rel="modulepreload" crossorigin href="./assets/micromark-factory-space-DzSMahmM.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-5FQGJX7Z-Cyc7d5AB.js">
+    <link rel="modulepreload" crossorigin href="./assets/markdown-renderer-DNANigO8.js">
+    <link rel="modulepreload" crossorigin href="./assets/command-DnzBp4l4.js">
+    <link rel="modulepreload" crossorigin href="./assets/popover-AtoFZ7i4.js">
+    <link rel="modulepreload" crossorigin href="./assets/errors-CZb6hI2x.js">
+    <link rel="modulepreload" crossorigin href="./assets/download-5XbM3TL_.js">
+    <link rel="modulepreload" crossorigin href="./assets/table-B03CpBmt.js">
+    <link rel="modulepreload" crossorigin href="./assets/useIframeCapabilities-C8jvQ1Lj.js">
+    <link rel="modulepreload" crossorigin href="./assets/error-banner-frvr6JXK.js">
+    <link rel="modulepreload" crossorigin href="./assets/formats-BQHP_yQk.js">
+    <link rel="modulepreload" crossorigin href="./assets/en-US-JRtp5zfw.js">
+    <link rel="modulepreload" crossorigin href="./assets/isValid-U-UFA9KI.js">
+    <link rel="modulepreload" crossorigin href="./assets/dates-stqTIkXD.js">
+    <link rel="modulepreload" crossorigin href="./assets/maps-B4xARV9R.js">
+    <link rel="modulepreload" crossorigin href="./assets/extends-Co37_JfG.js">
+    <link rel="modulepreload" crossorigin href="./assets/emotion-is-prop-valid.esm-DYxi7n2b.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDateFormatter-BEz9SEXo.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-icons.esm-BUYTQ32a.js">
+    <link rel="modulepreload" crossorigin href="./assets/toFinite-2vTWYoIX.js">
+    <link rel="modulepreload" crossorigin href="./assets/range-D-0CV4c0.js">
+    <link rel="modulepreload" crossorigin href="./assets/table-qC3alE1r.js">
+    <link rel="modulepreload" crossorigin href="./assets/ellipsis-DidENKDy.js">
+    <link rel="modulepreload" crossorigin href="./assets/message-circle-DiHwtSG8.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-resizable-panels.browser.esm-BUNcfKXO.js">
+    <link rel="modulepreload" crossorigin href="./assets/JsonOutput-CavtrueA.js">
+    <link rel="modulepreload" crossorigin href="./assets/chart-no-axes-column-CsXoiEZx.js">
+    <link rel="modulepreload" crossorigin href="./assets/square-function-BecUoMho.js">
+    <link rel="modulepreload" crossorigin href="./assets/spec-DqqZbNbU.js">
+    <link rel="modulepreload" crossorigin href="./assets/ellipsis-vertical-DEH0lwkn.js">
+    <link rel="modulepreload" crossorigin href="./assets/refresh-cw-CiOe0azG.js">
+    <link rel="modulepreload" crossorigin href="./assets/components-DKHyHZBv.js">
+    <link rel="modulepreload" crossorigin href="./assets/column-preview-AfcgbFG_.js">
+    <link rel="modulepreload" crossorigin href="./assets/icons-DlzgV4KY.js">
+    <link rel="modulepreload" crossorigin href="./assets/floating-outline-XObNWtN8.js">
+    <link rel="modulepreload" crossorigin href="./assets/useAddCell-B6yUY_RG.js">
+    <link rel="modulepreload" crossorigin href="./assets/objectWithoutPropertiesLoose-smPWkHxB.js">
+    <link rel="modulepreload" crossorigin href="./assets/esm-BqofWdD5.js">
+    <link rel="modulepreload" crossorigin href="./assets/eye-off-DgRJ-xBZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/plus-BYq_Btg-.js">
+    <link rel="modulepreload" crossorigin href="./assets/readonly-python-code-CI_b818F.js">
+    <link rel="modulepreload" crossorigin href="./assets/file-headphone-5_PGMxRL.js">
+    <link rel="modulepreload" crossorigin href="./assets/file-l37OnSN4.js">
+    <link rel="modulepreload" crossorigin href="./assets/image-BgkzrnsX.js">
+    <link rel="modulepreload" crossorigin href="./assets/file-icons-Bj5YoM7H.js">
+    <link rel="modulepreload" crossorigin href="./assets/switch-YkPg_CVc.js">
+    <link rel="modulepreload" crossorigin href="./assets/events-Qeh-bHlj.js">
+    <link rel="modulepreload" crossorigin href="./assets/globals-Bu6OEURn.js">
+    <link rel="modulepreload" crossorigin href="./assets/share-0LPgOyiW.js">
+    <link rel="modulepreload" crossorigin href="./assets/blob-CTort_or.js">
+    <link rel="modulepreload" crossorigin href="./assets/memoize-BwAF2XN5.js">
+    <link rel="modulepreload" crossorigin href="./assets/get-D7jeR2wg.js">
+    <link rel="modulepreload" crossorigin href="./assets/_baseSet-49dbm-yb.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-D1n-olwf.js">
+    <link rel="modulepreload" crossorigin href="./assets/label-C89F4v17.js">
+    <link rel="modulepreload" crossorigin href="./assets/textarea-CS2o3y4W.js">
+    <link rel="modulepreload" crossorigin href="./assets/refresh-ccw-CfYqAbmq.js">
+    <link rel="modulepreload" crossorigin href="./assets/trash-2-DunI72kV.js">
+    <link rel="modulepreload" crossorigin href="./assets/form-BJ6VFU8l.js">
+    <link rel="modulepreload" crossorigin href="./assets/renderShortcut-DrDh2657.js">
+    <link rel="modulepreload" crossorigin href="./assets/field-DaQqUJ5I.js">
+    <link rel="modulepreload" crossorigin href="./assets/RSPContexts-DzigvqmT.js">
+    <link rel="modulepreload" crossorigin href="./assets/useBoolean-Dk1Mb_so.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDeepCompareMemoize-D0WTlCXt.js">
+    <link rel="modulepreload" crossorigin href="./assets/types-BteCqkNg.js">
+    <link rel="modulepreload" crossorigin href="./assets/fileToBase64-D7Ur9Qxq.js">
+    <link rel="modulepreload" crossorigin href="./assets/prop-types-BFRDxSKF.js">
+    <link rel="modulepreload" crossorigin href="./assets/es-ISEb5HNL.js">
+    <link rel="modulepreload" crossorigin href="./assets/hasIn-DafhTYio.js">
+    <link rel="modulepreload" crossorigin href="./assets/_basePickBy-C0EPK3Lm.js">
+    <link rel="modulepreload" crossorigin href="./assets/pick-neNJUP_8.js">
+    <link rel="modulepreload" crossorigin href="./assets/code-xml-DxxzgVgU.js">
+    <link rel="modulepreload" crossorigin href="./assets/square-COtNnHUC.js">
+    <link rel="modulepreload" crossorigin href="./assets/triangle-alert-DJ8dAd4j.js">
+    <link rel="modulepreload" crossorigin href="./assets/bundle.esm-BIoPrMH_.js">
+    <link rel="stylesheet" crossorigin href="./assets/cells-jmgGt1lS.css">
+    <link rel="stylesheet" crossorigin href="./assets/markdown-renderer-DdDKmWlR.css">
+    <link rel="stylesheet" crossorigin href="./assets/JsonOutput-B7vuddcd.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CKRn_SiB.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        #save-button {
+            display: none !important;
         }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        
-        .container {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 600px;
-            width: 100%;
-            padding: 50px 40px;
-            text-align: center;
-        }
-        
-        h1 {
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 28px;
-        }
-        
-        .subtitle {
-            color: #666;
-            font-size: 16px;
-            margin-bottom: 30px;
-        }
-        
-        .student-info {
-            background: #f5f5f5;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            text-align: left;
-        }
-        
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            margin: 8px 0;
-            font-size: 14px;
-        }
-        
-        .info-label {
-            font-weight: 600;
-            color: #333;
-        }
-        
-        .info-value {
-            color: #666;
-        }
-        
-        .description {
-            color: #555;
-            font-size: 14px;
-            line-height: 1.6;
-            margin-bottom: 30px;
-        }
-        
-        .cta-button {
-            display: inline-block;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 15px 40px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 16px;
-            transition: transform 0.3s, box-shadow 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-        
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
-        }
-        
-        .features {
-            margin-top: 30px;
-            text-align: left;
-        }
-        
-        .features h3 {
-            color: #333;
-            font-size: 16px;
-            margin-bottom: 15px;
-        }
-        
-        .feature-list {
-            list-style: none;
-        }
-        
-        .feature-list li {
-            color: #555;
-            padding: 8px 0;
-            font-size: 14px;
-            border-bottom: 1px solid #eee;
-        }
-        
-        .feature-list li:last-child {
-            border-bottom: none;
-        }
-        
-        .feature-list li::before {
-            content: "✓ ";
-            color: #667eea;
-            font-weight: bold;
-            margin-right: 8px;
-        }
-        
-        footer {
-            margin-top: 20px;
-            font-size: 12px;
-            color: #999;
+        #filename-input {
+            display: none !important;
         }
     </style>
-</head>
-<body>
-    <div class="container">
-        <h1>📊 Joe Wallis Portfolio</h1>
-        <p class="subtitle">AF1204 Individual Coursework</p>
-        
-        <div class="student-info">
-            <div class="info-row">
-                <span class="info-label">Student Name:</span>
-                <span class="info-value">Joe Wallis</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Student ID:</span>
-                <span class="info-value">250013263</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Course:</span>
-                <span class="info-value">AF1204 Financial Data Analysis</span>
-            </div>
-        </div>
-        
-        <p class="description">
-            This interactive portfolio showcases an in-depth analysis of S&P 500 companies using the Altman Z-Score financial metric combined with detailed cost of debt analysis. The dashboard provides dynamic filtering and visualization of corporate financial health indicators.
-        </p>
-        
-        <a href="./portfolio.html" class="cta-button">View Interactive Dashboard →</a>
-        
-        <div class="features">
-            <h3>Dashboard Features:</h3>
-            <ul class="feature-list">
-                <li>Altman Z-Score vs. Debt Cost Analysis</li>
-                <li>Interactive sector filtering and market cap analysis</li>
-                <li>Top companies ranking by market capitalization</li>
-                <li>Sector comparison metrics</li>
-                <li>Detailed data tables with financial metrics</li>
-                <li>Real-time calculations and aggregations</li>
-            </ul>
-        </div>
-        
-        <footer>
-            <p>Generated with Python, Pandas, Plotly, and Marimo</p>
-        </footer>
-    </div>
-</body>
+    <marimo-code hidden="">%23%20%2F%2F%2F%20script%0A%23%20requires-python%20%3D%20%22%3E%3D3.13%22%0A%23%20dependencies%20%3D%20%5B%0A%23%20%20%20%20%20%22marimo%3E%3D0.22.4%22%2C%0A%23%20%20%20%20%20%22pandas%3E%3D2.3.3%22%2C%0A%23%20%20%20%20%20%22plotly%3E%3D6.5.1%22%2C%0A%23%20%20%20%20%20%22pyarrow%3E%3D22.0.0%22%2C%0A%23%20%20%20%20%20%22pyzmq%3E%3D27.1.0%22%2C%0A%23%20%5D%0A%23%20%2F%2F%2F%0A%0Aimport%20marimo%0A%0A__generated_with%20%3D%20%220.23.1%22%0Aapp%20%3D%20marimo.App()%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20---%0A%20%20%20%20%23%20%F0%9F%93%8A%20Joe%20Wallis%20-%20AF1204%20Coursework%20Portfolio%0A%20%20%20%20**S%26P%20500%20Z-Score%20Analysis%20%26%20Financial%20Metrics**%0A%0A%20%20%20%20%23%23%20Personal%20Details%0A%20%20%20%20-%20**Name%3A**%20Joe%20Wallis%0A%20%20%20%20-%20**Age%3A**%2020%0A%20%20%20%20-%20**Course%3A**%20First%20Year%20Accounting%20and%20Finance%20Student%20at%20Bayes%20Business%20School%20(City%20St%20Georges%20university%20of%20London)%0A%20%20%20%20-%20**Location%3A**%20London%2C%20England%0A%20%20%20%20-%20**Student%20ID%3A**%20250013263%0A%20%20%20%20-%20**Email%3A**%20Joe.wallis%40bayes.city.ac.uk%0A%0A%20%20%20%20Interactive%20analysis%20of%20S%26P%20500%20companies%20using%20Altman%20Z-Score%20and%20cost%20of%20debt%20metrics%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20cv_tab%20%3D%20mo.md(%22%22%22%0A%20%20%20%20%23%23%20Joseph%20Wallis%0A%0A%20%20%20%20**Email%3A**%20twickenhamwallis%40live.co.uk%20%20%0A%20%20%20%20**Mobile%3A**%2007955048840%20%20%0A%20%20%20%20**LinkedIn%3A**%20%5Bwww.linkedin.com%2Fin%2Fjoe-wallis-b4326b250%5D(https%3A%2F%2Fwww.linkedin.com%2Fin%2Fjoe-wallis-b4326b250)%0A%0A%20%20%20%20%23%23%23%20About%20Me%0A%20%20%20%20Aspiring%20finance%20professional%20and%20first-year%20Accounting%20and%20Finance%20student%20at%20Bayes%20Business%20School%2C%20with%20three%20years%20of%20work%20experience%20demonstrating%20reliability%2C%20adaptability%2C%20and%20strong%20interpersonal%20skills.%0A%0A%20%20%20%20Currently%20seeking%20insight%20days%2Fweeks%20and%20summer%20internships%20to%20further%20develop%20commercial%20awareness%20and%20progress%20toward%20a%20finance%20career%2C%20with%20a%20placement%20year.%0A%0A%20%20%20%20%23%23%23%20Education%0A%20%20%20%20**City%20St%20Georges%20University%20of%20London%20(Bayes%20Business%20School)**%20%20%0A%20%20%20%20*BSc%20Accounting%20%26%20Finance%20(With%20year%20in%20industry)*%20%20%0A%20%20%20%20Sept%202025%20-%20June%202029%0A%0A%20%20%20%20**Modules%3A**%20Intro%20to%20finance%2C%20Intro%20to%20financial%20accounting%2C%20Financial%20Institutions%2C%20Research%20methods%20for%20accounting%20and%20finance.%0A%0A%20%20%20%20**Waldegrave%20School%2C%20Twickenham**%20%20%0A%20%20%20%20Sept%202022%20-%20June%202024%0A%0A%20%20%20%20**A-levels%3A**%20Mathematics%20(A)%2C%20Economics%20(A)%2C%20Physical%20Education%20(A)%20%20%0A%20%20%20%20**GCSEs%3A**%20Grades%209-5%2C%20including%20Mathematics%20(9)%20and%20English%20Language%20(5)%0A%0A%20%20%20%20%23%23%23%20Experience%0A%20%20%20%20**Supervisor%20%2F%20Bar%20Staff%20%2F%20Bar%20Back%2C%20Hap.%20Solutions**%20%20%0A%20%20%20%20June%202024%20-%20Present%0A%0A%20%20%20%20-%20Supervisor%20role%20managing%2020%2B%20staff%3A%20sign-in%2Fout%2C%20break%20management%2C%20and%20handling%20customer%20complaints%20and%20queries.%0A%20%20%20%20-%20Customer-facing%20bartender%20role%20serving%20drinks%20and%20taking%20payments.%0A%20%20%20%20-%20Bar%20back%20responsibilities%20managing%20and%20replenishing%20stock%20and%20kegs%20to%20ensure%20uninterrupted%20service.%0A%0A%20%20%20%20**Casual%20Sales%20Assistant%2C%20Fanatics%20Inc.**%20%20%0A%20%20%20%20March%202022%20-%20Present%0A%0A%20%20%20%20-%20Sold%20merchandise%20in%20major%20venues%20including%20Twickenham%2C%20Wembley%2C%20and%20Tottenham%20Hotspur%20at%20sports%20events%20and%20concerts.%0A%20%20%20%20-%20Handled%20payments%2C%20worked%20in%20small%20teams%2C%20and%20managed%20stock%2C%20store%20display%2C%20and%20maintenance.%0A%0A%20%20%20%20**Other%20Experience**%0A%20%20%20%20To%20fit%20around%20studies%2C%20I%20hold%20other%20casual%20posts%2C%20including%3A%0A%0A%20%20%20%20-%20**Football%20Coach%2C%20We%20Make%20Footballers**%20-%20delivered%20structured%20coaching%20sessions%20to%20young%20players.%0A%20%20%20%20-%20**Exam%20Invigilator%2C%20Orleans%20Park%20School**%20-%20ensured%20compliance%20with%20exam%20regulations%20and%20procedures.%0A%0A%20%20%20%20I%20am%20interested%20in%20how%20all%20types%20of%20organisations%20operate%20and%20find%20all%20of%20this%20experience%20rewarding.%0A%0A%20%20%20%20%23%23%23%20Professional%20Skills%0A%20%20%20%20Excel%2C%20EViews%2C%20Python%2C%20PowerPoint%2C%20Word%0A%0A%20%20%20%20%23%23%23%20Extracurricular%20Activities%0A%20%20%20%20**Forage%20(Goldman%20Sachs%20virtual%20work%20experience)%20-%20Internal%20Audit%2C%20Risk%20Job%20Simulation%20%26%20Controllers**%20%20%0A%20%20%20%20September%202025%0A%0A%20%20%20%20-%20Conducted%20audit%20and%20risk%20assessment%20simulations%20within%20the%20Global%20Banking%20and%20Markets%20division.%0A%20%20%20%20-%20Identified%20control%20improvements%20and%20compliance%20strategies%2C%20demonstrating%20practical%20application%20of%20auditing%20principles.%0A%20%20%20%20-%20Conducted%20individual%20credit%20risk%20analysis%20using%20quantified%20financial%20data.%0A%20%20%20%20-%20Developed%20and%20recommended%20risk%20mitigation%20strategies%2C%20showing%20practical%20application%20of%20financial%20principles%20and%20market%20understanding.%0A%20%20%20%20-%20Developed%20analytical%20skills%20through%20calculating%20Net%20Asset%20Valuation%20(NAV)%20and%20unitizing%20financial%20data.%0A%20%20%20%20-%20Utilised%20Excel%20for%20financial%20analysis%2C%20data%20validation%2C%20and%20trend%20analysis%2C%20supporting%20accurate%20financial%20reporting.%0A%0A%20%20%20%20**Other**%0A%20%20%20%20-%20Studying%20Arabic%20through%20university.%0A%20%20%20%20-%20Played%20football%20and%20basketball%20for%20competitive%20teams.%0A%20%20%20%20-%20Member%20of%20PE%2FM%26A%20Society%20and%20Finance%20%26%20Banking%20Society.%0A%20%20%20%20-%20Attended%20insight%2C%20networking%2C%20and%20interview%20preparation%20events%20(e.g.%2C%20Rothschild%20%26%20Co%20networking%20event).%0A%20%20%20%20-%20Completed%20AmplifyME%20for%20Mergers%20%26%20Acquisitions%2C%20including%20Excel-based%20numerical%20work.%0A%20%20%20%20%22%22%22)%0A%0A%20%20%20%20analysis_tab%20%3D%20mo.md(%22%22%22%0A%20%20%20%20%23%23%20Portfolio%20Analysis%0A%20%20%20%20Use%20this%20tab%20to%20switch%20to%20your%20CV%20quickly%2C%20then%20scroll%20down%20this%20notebook%20for%20the%20full%20S%26P%20500%20analysis%20charts%20and%20tables.%0A%20%20%20%20%22%22%22)%0A%0A%20%20%20%20mo.ui.tabs(%7B%0A%20%20%20%20%20%20%20%20%22%F0%9F%93%84%20CV%22%3A%20cv_tab%2C%0A%20%20%20%20%20%20%20%20%22%F0%9F%93%8A%20Portfolio%20Analysis%22%3A%20analysis_tab%2C%0A%20%20%20%20%7D)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20import%20pandas%20as%20pd%0A%20%20%20%20import%20numpy%20as%20np%0A%0A%20%20%20%20%23%20Require%20micropip%20to%20install%20packages%20in%20the%20WASM%20environment%0A%20%20%20%20import%20micropip%0A%0A%20%20%20%20return%20micropip%2C%20mo%2C%20pd%0A%0A%0A%40app.cell%0Adef%20_(pd)%3A%0A%20%20%20%20%23%20Load%20data%20from%20gist%20(remotely%20hosted)%0A%20%20%20%20csv_url%20%3D%20%22https%3A%2F%2Fgist.githubusercontent.com%2FDrAYim%2F80393243abdbb4bfe3b45fef58e8d3c8%2Fraw%2Fed5cfd9f210bf80cb59a5f420bf8f2b88a9c2dcd%2Fsp500_ZScore_AvgCostofDebt.csv%22%0A%0A%20%20%20%20df_final%20%3D%20pd.read_csv(csv_url)%0A%0A%20%20%20%20%23%20Data%20cleaning%0A%20%20%20%20df_final%20%3D%20df_final.dropna(subset%3D%5B'AvgCost_of_Debt'%2C%20'Z_Score_lag'%2C%20'Sector_Key'%5D)%0A%20%20%20%20df_final%20%3D%20df_final%5B(df_final%5B'AvgCost_of_Debt'%5D%20%3C%205)%5D%20%20%20%23%20Filter%20extreme%20outliers%0A%20%20%20%20df_final%5B'Debt_Cost_Percent'%5D%20%3D%20df_final%5B'AvgCost_of_Debt'%5D%20*%20100%0A%20%20%20%20df_final%5B'Market_Cap_B'%5D%20%3D%20df_final%5B'Market_Cap'%5D%20%2F%201e9%0A%20%20%20%20return%20(df_final%2C)%0A%0A%0A%40app.cell%0Adef%20_(df_final%2C%20mo)%3A%0A%20%20%20%20%23%20Create%20interactive%20filters%0A%0A%20%20%20%20all_sectors%20%3D%20sorted(df_final%5B'Sector_Key'%5D.unique().tolist())%0A%20%20%20%20sector_dropdown%20%3D%20mo.ui.multiselect(%0A%20%20%20%20%20%20%20%20options%3Dall_sectors%2C%0A%20%20%20%20%20%20%20%20value%3Dall_sectors%5B%3A3%5D%2C%0A%20%20%20%20%20%20%20%20label%3D%22%F0%9F%93%82%20Filter%20by%20Sector%22%2C%0A%20%20%20%20)%0A%0A%20%20%20%20cap_slider%20%3D%20mo.ui.slider(%0A%20%20%20%20%20%20%20%20start%3D0%2C%20%0A%20%20%20%20%20%20%20%20stop%3D200%2C%0A%20%20%20%20%20%20%20%20step%3D10%2C%20%0A%20%20%20%20%20%20%20%20value%3D0%2C%0A%20%20%20%20%20%20%20%20label%3D%22%F0%9F%92%B0%20Min%20Market%20Cap%20(%24%20Billions)%22%0A%20%20%20%20)%0A%20%20%20%20return%20cap_slider%2C%20sector_dropdown%0A%0A%0A%40app.cell%0Adef%20_(cap_slider%2C%20df_final%2C%20sector_dropdown)%3A%0A%20%20%20%20%23%20Apply%20filters%0A%20%20%20%20filtered_portfolio%20%3D%20df_final%5B%0A%20%20%20%20%20%20%20%20(df_final%5B'Sector_Key'%5D.isin(sector_dropdown.value))%20%26%0A%20%20%20%20%20%20%20%20(df_final%5B'Market_Cap_B'%5D%20%3E%3D%20cap_slider.value)%0A%20%20%20%20%5D%0A%0A%20%20%20%20count%20%3D%20len(filtered_portfolio)%0A%20%20%20%20avg_zscore%20%3D%20filtered_portfolio%5B'Z_Score_lag'%5D.mean()%20if%20count%20%3E%200%20else%200%0A%20%20%20%20avg_debt_cost%20%3D%20filtered_portfolio%5B'Debt_Cost_Percent'%5D.mean()%20if%20count%20%3E%200%20else%200%0A%20%20%20%20return%20count%2C%20filtered_portfolio%0A%0A%0A%40app.cell%0Aasync%20def%20_(micropip)%3A%0A%20%20%20%20await%20micropip.install('plotly')%0A%20%20%20%20import%20plotly.express%20as%20px%0A%0A%20%20%20%20return%20(px%2C)%0A%0A%0A%40app.cell%0Adef%20_(count%2C%20filtered_portfolio%2C%20mo)%3A%0A%20%20%20%20%23%20Summary%20metrics%0A%20%20%20%20mo.md(f%22%22%22%0A%20%20%20%20%23%23%23%20%F0%9F%93%88%20Analysis%20Summary%0A%20%20%20%20-%20**Companies**%3A%20%7Bcount%7D%20observations%0A%20%20%20%20-%20**Avg%20Z-Score**%3A%20%7Bfiltered_portfolio%5B'Z_Score_lag'%5D.mean()%3A.2f%7D%0A%20%20%20%20-%20**Avg%20Debt%20Cost**%3A%20%7Bfiltered_portfolio%5B'Debt_Cost_Percent'%5D.mean()%3A.2f%7D%25%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(count%2C%20filtered_portfolio%2C%20px)%3A%0A%20%20%20%20%23%20Scatter%20plot%3A%20Z-Score%20vs%20Debt%20Cost%0A%20%20%20%20fig_scatter%20%3D%20px.scatter(%0A%20%20%20%20%20%20%20%20filtered_portfolio%2C%0A%20%20%20%20%20%20%20%20x%3D'Z_Score_lag'%2C%0A%20%20%20%20%20%20%20%20y%3D'Debt_Cost_Percent'%2C%0A%20%20%20%20%20%20%20%20color%3D'Sector_Key'%2C%0A%20%20%20%20%20%20%20%20size%3D'Market_Cap_B'%2C%0A%20%20%20%20%20%20%20%20hover_name%3D'Name'%2C%0A%20%20%20%20%20%20%20%20title%3Df%22Cost%20of%20Debt%20vs.%20Z-Score%20(%7Bcount%7D%20companies)%22%2C%0A%20%20%20%20%20%20%20%20labels%3D%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20'Z_Score_lag'%3A%20'Altman%20Z-Score%20(lagged)'%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20'Debt_Cost_Percent'%3A%20'Avg.%20Cost%20of%20Debt%20(%25)'%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20'Market_Cap_B'%3A%20'Market%20Cap%20(%24B)'%0A%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20template%3D'plotly_white'%2C%0A%20%20%20%20%20%20%20%20width%3D1000%2C%0A%20%20%20%20%20%20%20%20height%3D600%0A%20%20%20%20)%0A%0A%20%20%20%20%23%20Add%20distress%20threshold%20line%0A%20%20%20%20fig_scatter.add_vline(%0A%20%20%20%20%20%20%20%20x%3D1.81%2C%20%0A%20%20%20%20%20%20%20%20line_dash%3D%22dash%22%2C%20%0A%20%20%20%20%20%20%20%20line_color%3D%22red%22%2C%0A%20%20%20%20%20%20%20%20annotation_text%3D%22Distress%20Zone%20(Z%20%3C%201.81)%22%2C%0A%20%20%20%20%20%20%20%20annotation_position%3D%22bottom%20right%22%0A%20%20%20%20)%0A%0A%20%20%20%20%23%20Add%20safe%20threshold%20line%0A%20%20%20%20fig_scatter.add_vline(%0A%20%20%20%20%20%20%20%20x%3D2.99%2C%0A%20%20%20%20%20%20%20%20line_dash%3D%22dash%22%2C%0A%20%20%20%20%20%20%20%20line_color%3D%22green%22%2C%0A%20%20%20%20%20%20%20%20annotation_text%3D%22Safe%20Zone%20(Z%20%3E%202.99)%22%2C%0A%20%20%20%20%20%20%20%20annotation_position%3D%22top%20right%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(count%2C%20filtered_portfolio%2C%20px)%3A%0A%20%20%20%20%23%20Bar%20chart%3A%20Top%2010%20companies%20by%20market%20cap%0A%20%20%20%20top_companies%20%3D%20filtered_portfolio.nlargest(10%2C%20'Market_Cap_B')%0A%0A%20%20%20%20fig_bar%20%3D%20px.bar(%0A%20%20%20%20%20%20%20%20top_companies%2C%0A%20%20%20%20%20%20%20%20x%3D'Market_Cap_B'%2C%0A%20%20%20%20%20%20%20%20y%3D'Name'%2C%0A%20%20%20%20%20%20%20%20color%3D'Sector_Key'%2C%0A%20%20%20%20%20%20%20%20title%3Df%22Top%2010%20Companies%20by%20Market%20Cap%20(%7Bcount%7D%20in%20selection)%22%2C%0A%20%20%20%20%20%20%20%20labels%3D%7B'Market_Cap_B'%3A%20'Market%20Cap%20(%24B)'%2C%20'Name'%3A%20'Company'%7D%2C%0A%20%20%20%20%20%20%20%20template%3D'plotly_white'%2C%0A%20%20%20%20%20%20%20%20height%3D500%2C%0A%20%20%20%20%20%20%20%20width%3D1000%0A%20%20%20%20)%0A%20%20%20%20fig_bar.update_layout(yaxis%3D%7B'categoryorder'%3A%20'total%20ascending'%7D)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(filtered_portfolio%2C%20px)%3A%0A%20%20%20%20%23%20Distribution%3A%20Sector%20comparison%0A%20%20%20%20sector_stats%20%3D%20filtered_portfolio.groupby('Sector_Key').agg(%7B%0A%20%20%20%20%20%20%20%20'Z_Score_lag'%3A%20'mean'%2C%0A%20%20%20%20%20%20%20%20'Debt_Cost_Percent'%3A%20'mean'%2C%0A%20%20%20%20%20%20%20%20'Name'%3A%20'count'%0A%20%20%20%20%7D).reset_index()%0A%20%20%20%20sector_stats.columns%20%3D%20%5B'Sector'%2C%20'Avg%20Z-Score'%2C%20'Avg%20Debt%20Cost%20%25'%2C%20'Company%20Count'%5D%0A%0A%20%20%20%20fig_sector%20%3D%20px.bar(%0A%20%20%20%20%20%20%20%20sector_stats%2C%0A%20%20%20%20%20%20%20%20x%3D'Sector'%2C%0A%20%20%20%20%20%20%20%20y%3D%5B'Avg%20Z-Score'%2C%20'Avg%20Debt%20Cost%20%25'%5D%2C%0A%20%20%20%20%20%20%20%20barmode%3D'group'%2C%0A%20%20%20%20%20%20%20%20title%3D%22Sector%20Comparison%3A%20Z-Score%20%26%20Debt%20Cost%22%2C%0A%20%20%20%20%20%20%20%20template%3D'plotly_white'%2C%0A%20%20%20%20%20%20%20%20height%3D500%2C%0A%20%20%20%20%20%20%20%20width%3D1000%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20---%0A%20%20%20%20%23%23%23%20%F0%9F%93%8B%20Data%20Table%0A%20%20%20%20View%20filtered%20data%20in%20table%20format%20below.%0A%20%20%20%20Use%20the%20drill-down%20controls%20to%20focus%20on%20specific%20sectors.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(filtered_portfolio%2C%20mo)%3A%0A%20%20%20%20%23%20Drill-down%20controls%20for%20the%20data%20table%0A%20%20%20%20table_sectors%20%3D%20sorted(filtered_portfolio%5B'Sector_Key'%5D.unique().tolist())%0A%20%20%20%20table_sector_filter%20%3D%20mo.ui.multiselect(%0A%20%20%20%20%20%20%20%20options%3Dtable_sectors%2C%0A%20%20%20%20%20%20%20%20value%3Dtable_sectors%2C%0A%20%20%20%20%20%20%20%20label%3D%22%F0%9F%94%8E%20Table%20sector%20drill-down%22%2C%0A%20%20%20%20)%0A%20%20%20%20table_rows%20%3D%20mo.ui.slider(%0A%20%20%20%20%20%20%20%20start%3D10%2C%0A%20%20%20%20%20%20%20%20stop%3D100%2C%0A%20%20%20%20%20%20%20%20step%3D10%2C%0A%20%20%20%20%20%20%20%20value%3D30%2C%0A%20%20%20%20%20%20%20%20label%3D%22%F0%9F%93%84%20Rows%20to%20show%22%2C%0A%20%20%20%20)%0A%0A%20%20%20%20mo.vstack(%5Btable_sector_filter%2C%20table_rows%5D)%0A%20%20%20%20return%20table_rows%2C%20table_sector_filter%0A%0A%0A%40app.cell%0Adef%20_(filtered_portfolio%2C%20mo%2C%20table_rows%2C%20table_sector_filter)%3A%0A%20%20%20%20%23%20Display%20drill-down%20data%20table%0A%20%20%20%20if%20len(filtered_portfolio)%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20table_output%20%3D%20mo.md(%22No%20data%20matches%20the%20selected%20filters%22)%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20drilled_df%20%3D%20filtered_portfolio%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20filtered_portfolio%5B'Sector_Key'%5D.isin(table_sector_filter.value)%0A%20%20%20%20%20%20%20%20%5D%0A%0A%20%20%20%20%20%20%20%20if%20len(drilled_df)%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20table_output%20%3D%20mo.md(%22No%20companies%20match%20the%20selected%20table%20sectors%22)%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20display_df%20%3D%20(%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20drilled_df%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B'Name'%2C%20'Sector_Key'%2C%20'Z_Score_lag'%2C%20'Debt_Cost_Percent'%2C%20'Market_Cap_B'%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20.round(2)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20.sort_values(%5B'Sector_Key'%2C%20'Market_Cap_B'%5D%2C%20ascending%3D%5BTrue%2C%20False%5D)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20.head(table_rows.value)%0A%20%20%20%20%20%20%20%20%20%20%20%20)%0A%20%20%20%20%20%20%20%20%20%20%20%20table_output%20%3D%20mo.ui.table(display_df)%0A%0A%20%20%20%20table_output%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20---%0A%20%20%20%20%23%23%23%20%F0%9F%93%8A%20Additional%20Visualizations%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(filtered_portfolio%2C%20px)%3A%0A%20%20%20%20%23%20Pie%20chart%3A%20Market%20Cap%20by%20Sector%0A%20%20%20%20sector_market_cap%20%3D%20filtered_portfolio.groupby('Sector_Key')%5B'Market_Cap_B'%5D.sum().reset_index()%0A%0A%20%20%20%20fig_pie%20%3D%20px.pie(%0A%20%20%20%20%20%20%20%20sector_market_cap%2C%0A%20%20%20%20%20%20%20%20values%3D'Market_Cap_B'%2C%0A%20%20%20%20%20%20%20%20names%3D'Sector_Key'%2C%0A%20%20%20%20%20%20%20%20title%3D%22Market%20Cap%20Distribution%20by%20Sector%22%2C%0A%20%20%20%20%20%20%20%20template%3D'plotly_white'%2C%0A%20%20%20%20%20%20%20%20height%3D500%2C%0A%20%20%20%20%20%20%20%20width%3D800%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(filtered_portfolio%2C%20px)%3A%0A%20%20%20%20%23%20Histogram%3A%20Z-Score%20Distribution%0A%20%20%20%20fig_zscore_hist%20%3D%20px.histogram(%0A%20%20%20%20%20%20%20%20filtered_portfolio%2C%0A%20%20%20%20%20%20%20%20x%3D'Z_Score_lag'%2C%0A%20%20%20%20%20%20%20%20nbins%3D30%2C%0A%20%20%20%20%20%20%20%20title%3D%22Distribution%20of%20Altman%20Z-Scores%22%2C%0A%20%20%20%20%20%20%20%20labels%3D%7B'Z_Score_lag'%3A%20'Z-Score'%2C%20'count'%3A%20'Frequency'%7D%2C%0A%20%20%20%20%20%20%20%20template%3D'plotly_white'%2C%0A%20%20%20%20%20%20%20%20height%3D500%2C%0A%20%20%20%20%20%20%20%20width%3D900%0A%20%20%20%20)%0A%0A%20%20%20%20%23%20Add%20distress%20zone%20annotations%0A%20%20%20%20fig_zscore_hist.add_vline(x%3D1.81%2C%20line_dash%3D%22dash%22%2C%20line_color%3D%22red%22%2C%20annotation_text%3D%22Distress%20Zone%22)%0A%20%20%20%20fig_zscore_hist.add_vline(x%3D2.99%2C%20line_dash%3D%22dash%22%2C%20line_color%3D%22green%22%2C%20annotation_text%3D%22Safe%20Zone%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(filtered_portfolio%2C%20px)%3A%0A%20%20%20%20%23%20Box%20plot%3A%20Z-Score%20by%20Sector%0A%20%20%20%20fig_box%20%3D%20px.box(%0A%20%20%20%20%20%20%20%20filtered_portfolio%2C%0A%20%20%20%20%20%20%20%20x%3D'Sector_Key'%2C%0A%20%20%20%20%20%20%20%20y%3D'Z_Score_lag'%2C%0A%20%20%20%20%20%20%20%20title%3D%22Z-Score%20Distribution%20by%20Sector%20(Box%20Plot)%22%2C%0A%20%20%20%20%20%20%20%20labels%3D%7B'Sector_Key'%3A%20'Sector'%2C%20'Z_Score_lag'%3A%20'Z-Score'%7D%2C%0A%20%20%20%20%20%20%20%20template%3D'plotly_white'%2C%0A%20%20%20%20%20%20%20%20height%3D500%2C%0A%20%20%20%20%20%20%20%20width%3D1000%2C%0A%20%20%20%20%20%20%20%20color%3D'Sector_Key'%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(filtered_portfolio%2C%20px)%3A%0A%20%20%20%20%23%20Histogram%3A%20Debt%20Cost%20Distribution%0A%20%20%20%20fig_debt_hist%20%3D%20px.histogram(%0A%20%20%20%20%20%20%20%20filtered_portfolio%2C%0A%20%20%20%20%20%20%20%20x%3D'Debt_Cost_Percent'%2C%0A%20%20%20%20%20%20%20%20nbins%3D25%2C%0A%20%20%20%20%20%20%20%20title%3D%22Distribution%20of%20Average%20Cost%20of%20Debt%22%2C%0A%20%20%20%20%20%20%20%20labels%3D%7B'Debt_Cost_Percent'%3A%20'Avg%20Cost%20of%20Debt%20(%25)'%2C%20'count'%3A%20'Frequency'%7D%2C%0A%20%20%20%20%20%20%20%20template%3D'plotly_white'%2C%0A%20%20%20%20%20%20%20%20height%3D500%2C%0A%20%20%20%20%20%20%20%20width%3D900%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(filtered_portfolio%2C%20px)%3A%0A%20%20%20%20%23%20Scatter%3A%20Market%20Cap%20vs%20Z-Score%20(colored%20by%20debt%20cost)%0A%20%20%20%20fig_market_zscore%20%3D%20px.scatter(%0A%20%20%20%20%20%20%20%20filtered_portfolio%2C%0A%20%20%20%20%20%20%20%20x%3D'Market_Cap_B'%2C%0A%20%20%20%20%20%20%20%20y%3D'Z_Score_lag'%2C%0A%20%20%20%20%20%20%20%20color%3D'Debt_Cost_Percent'%2C%0A%20%20%20%20%20%20%20%20size%3D'Debt_Cost_Percent'%2C%0A%20%20%20%20%20%20%20%20hover_name%3D'Name'%2C%0A%20%20%20%20%20%20%20%20title%3D%22Market%20Cap%20vs.%20Z-Score%20(colored%20by%20Debt%20Cost)%22%2C%0A%20%20%20%20%20%20%20%20labels%3D%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20'Market_Cap_B'%3A%20'Market%20Cap%20(%24B)'%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20'Z_Score_lag'%3A%20'Z-Score'%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20'Debt_Cost_Percent'%3A%20'Debt%20Cost%20(%25)'%0A%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20template%3D'plotly_white'%2C%0A%20%20%20%20%20%20%20%20height%3D600%2C%0A%20%20%20%20%20%20%20%20width%3D1000%2C%0A%20%20%20%20%20%20%20%20color_continuous_scale%3D'RdYlGn_r'%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%23%20%F0%9F%94%97%20Correlation%20Analysis%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(filtered_portfolio%2C%20mo%2C%20px)%3A%0A%20%20%20%20%23%20Correlation%20heatmap%20for%20key%20financial%20metrics%0A%20%20%20%20corr_columns%20%3D%20%5B'Z_Score_lag'%2C%20'Debt_Cost_Percent'%2C%20'Market_Cap_B'%5D%0A%20%20%20%20corr_df%20%3D%20filtered_portfolio%5Bcorr_columns%5D.dropna()%0A%0A%20%20%20%20if%20len(corr_df)%20%3C%202%3A%0A%20%20%20%20%20%20%20%20corr_output%20%3D%20mo.md(%22Not%20enough%20data%20points%20for%20a%20correlation%20matrix%20after%20filtering.%22)%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20corr_matrix%20%3D%20corr_df.corr()%0A%20%20%20%20%20%20%20%20fig_corr%20%3D%20px.imshow(%0A%20%20%20%20%20%20%20%20%20%20%20%20corr_matrix%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20text_auto%3D'.2f'%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20color_continuous_scale%3D'RdBu'%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20zmin%3D-1%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20zmax%3D1%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20title%3D'Correlation%20Matrix%3A%20Z-Score%2C%20Debt%20Cost%2C%20and%20Market%20Cap'%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20aspect%3D'auto'%0A%20%20%20%20%20%20%20%20)%0A%20%20%20%20%20%20%20%20fig_corr.update_layout(width%3D900%2C%20height%3D500)%0A%20%20%20%20%20%20%20%20corr_output%20%3D%20fig_corr%0A%0A%20%20%20%20corr_output%0A%20%20%20%20return%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <!-- This is a portal for the data editor to render in -->
+    <div id="portal" data-testid="glide-portal" style="position: fixed; left: 0; top: 0; z-index: 9999"></div>
+    <script data-marimo="true">
+      window.__MARIMO_MOUNT_CONFIG__ = {
+            "filename": "notebook.py",
+            "cwd": "",
+            "lspWorkspace": null,
+            "mode": "read",
+            "version": "0.23.1",
+            "serverToken": "unused",
+            "config": {"ai": {"custom_providers": {}, "models": {"custom_models": [], "displayed_models": []}}, "completion": {"activate_on_typing": true, "copilot": false, "signature_hint_on_typing": false}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": true, "theme": "light"}, "formatting": {"line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "mcp": {"mcpServers": {}, "presets": []}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "default_csv_encoding": "utf-8", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "reactive_tests": true, "show_tracebacks": false, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"browser": "default", "follow_symlink": false}, "snippets": {"custom_paths": [], "include_default_snippets": true}},
+            "configOverrides": {},
+            "appConfig": {"sql_output": "auto", "width": "compact"},
+            "view": {"showAppCode": false},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null,
+        };
+    </script>
+  </body>
 </html>

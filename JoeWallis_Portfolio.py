@@ -36,6 +36,89 @@ def _(mo):
 
 
 @app.cell
+def _(mo):
+    cv_tab = mo.md("""
+    ## Joseph Wallis
+
+    **Email:** twickenhamwallis@live.co.uk  
+    **Mobile:** 07955048840  
+    **LinkedIn:** [www.linkedin.com/in/joe-wallis-b4326b250](https://www.linkedin.com/in/joe-wallis-b4326b250)
+
+    ### About Me
+    Aspiring finance professional and first-year Accounting and Finance student at Bayes Business School, with three years of work experience demonstrating reliability, adaptability, and strong interpersonal skills.
+
+    Currently seeking insight days/weeks and summer internships to further develop commercial awareness and progress toward a finance career, with a placement year.
+
+    ### Education
+    **City St Georges University of London (Bayes Business School)**  
+    *BSc Accounting & Finance (With year in industry)*  
+    Sept 2025 - June 2029
+
+    **Modules:** Intro to finance, Intro to financial accounting, Financial Institutions, Research methods for accounting and finance.
+
+    **Waldegrave School, Twickenham**  
+    Sept 2022 - June 2024
+
+    **A-levels:** Mathematics (A), Economics (A), Physical Education (A)  
+    **GCSEs:** Grades 9-5, including Mathematics (9) and English Language (5)
+
+    ### Experience
+    **Supervisor / Bar Staff / Bar Back, Hap. Solutions**  
+    June 2024 - Present
+
+    - Supervisor role managing 20+ staff: sign-in/out, break management, and handling customer complaints and queries.
+    - Customer-facing bartender role serving drinks and taking payments.
+    - Bar back responsibilities managing and replenishing stock and kegs to ensure uninterrupted service.
+
+    **Casual Sales Assistant, Fanatics Inc.**  
+    March 2022 - Present
+
+    - Sold merchandise in major venues including Twickenham, Wembley, and Tottenham Hotspur at sports events and concerts.
+    - Handled payments, worked in small teams, and managed stock, store display, and maintenance.
+
+    **Other Experience**
+    To fit around studies, I hold other casual posts, including:
+
+    - **Football Coach, We Make Footballers** - delivered structured coaching sessions to young players.
+    - **Exam Invigilator, Orleans Park School** - ensured compliance with exam regulations and procedures.
+
+    I am interested in how all types of organisations operate and find all of this experience rewarding.
+
+    ### Professional Skills
+    Excel, EViews, Python, PowerPoint, Word
+
+    ### Extracurricular Activities
+    **Forage (Goldman Sachs virtual work experience) - Internal Audit, Risk Job Simulation & Controllers**  
+    September 2025
+
+    - Conducted audit and risk assessment simulations within the Global Banking and Markets division.
+    - Identified control improvements and compliance strategies, demonstrating practical application of auditing principles.
+    - Conducted individual credit risk analysis using quantified financial data.
+    - Developed and recommended risk mitigation strategies, showing practical application of financial principles and market understanding.
+    - Developed analytical skills through calculating Net Asset Valuation (NAV) and unitizing financial data.
+    - Utilised Excel for financial analysis, data validation, and trend analysis, supporting accurate financial reporting.
+
+    **Other**
+    - Studying Arabic through university.
+    - Played football and basketball for competitive teams.
+    - Member of PE/M&A Society and Finance & Banking Society.
+    - Attended insight, networking, and interview preparation events (e.g., Rothschild & Co networking event).
+    - Completed AmplifyME for Mergers & Acquisitions, including Excel-based numerical work.
+    """)
+
+    analysis_tab = mo.md("""
+    ## Portfolio Analysis
+    Use this tab to switch to your CV quickly, then scroll down this notebook for the full S&P 500 analysis charts and tables.
+    """)
+
+    mo.ui.tabs({
+        "📄 CV": cv_tab,
+        "📊 Portfolio Analysis": analysis_tab,
+    })
+    return
+
+
+@app.cell
 def _():
     import marimo as mo
     import pandas as pd
@@ -59,7 +142,6 @@ def _(pd):
     df_final = df_final[(df_final['AvgCost_of_Debt'] < 5)]   # Filter extreme outliers
     df_final['Debt_Cost_Percent'] = df_final['AvgCost_of_Debt'] * 100
     df_final['Market_Cap_B'] = df_final['Market_Cap'] / 1e9
-
     return (df_final,)
 
 
@@ -81,7 +163,6 @@ def _(df_final, mo):
         value=0,
         label="💰 Min Market Cap ($ Billions)"
     )
-
     return cap_slider, sector_dropdown
 
 
@@ -96,7 +177,6 @@ def _(cap_slider, df_final, sector_dropdown):
     count = len(filtered_portfolio)
     avg_zscore = filtered_portfolio['Z_Score_lag'].mean() if count > 0 else 0
     avg_debt_cost = filtered_portfolio['Debt_Cost_Percent'].mean() if count > 0 else 0
-
     return count, filtered_portfolio
 
 
@@ -158,7 +238,6 @@ def _(count, filtered_portfolio, px):
         annotation_text="Safe Zone (Z > 2.99)",
         annotation_position="top right"
     )
-
     return
 
 
@@ -179,7 +258,6 @@ def _(count, filtered_portfolio, px):
         width=1000
     )
     fig_bar.update_layout(yaxis={'categoryorder': 'total ascending'})
-
     return
 
 
@@ -203,7 +281,6 @@ def _(filtered_portfolio, px):
         height=500,
         width=1000
     )
-
     return
 
 
@@ -289,7 +366,6 @@ def _(filtered_portfolio, px):
         height=500,
         width=800
     )
-
     return
 
 
@@ -310,7 +386,6 @@ def _(filtered_portfolio, px):
     # Add distress zone annotations
     fig_zscore_hist.add_vline(x=1.81, line_dash="dash", line_color="red", annotation_text="Distress Zone")
     fig_zscore_hist.add_vline(x=2.99, line_dash="dash", line_color="green", annotation_text="Safe Zone")
-
     return
 
 
@@ -328,7 +403,6 @@ def _(filtered_portfolio, px):
         width=1000,
         color='Sector_Key'
     )
-
     return
 
 
@@ -345,7 +419,6 @@ def _(filtered_portfolio, px):
         height=500,
         width=900
     )
-
     return
 
 
@@ -370,7 +443,6 @@ def _(filtered_portfolio, px):
         width=1000,
         color_continuous_scale='RdYlGn_r'
     )
-
     return
 
 
