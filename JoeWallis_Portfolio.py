@@ -19,18 +19,22 @@ app = marimo.App()
 def _(mo):
     mo.md(r"""
     ---
-    # 📊 Joe Wallis - AF1204 Coursework Portfolio
-    **S&P 500 Z-Score Analysis & Financial Metrics**
+    # Joe Wallis - AF1204 Coursework Portfolio
+    **S&P 500 Z-Score Analysis and Financial Metrics**
+
+    ### Quick Links
+    - [Open CV (PDF)](./public/CV_FEB.pdf)
+    - [LinkedIn Profile](https://www.linkedin.com/in/joe-wallis-b4326b250)
 
     ## Personal Details
     - **Name:** Joe Wallis
     - **Age:** 20
-    - **Course:** First Year Accounting and Finance Student at Bayes Business School (City St Georges university of London)
+    - **Course:** First Year Accounting and Finance Student at Bayes Business School (City St Georges University of London)
     - **Location:** London, England
     - **Student ID:** 250013263
     - **Email:** Joe.wallis@bayes.city.ac.uk
 
-    Interactive analysis of S&P 500 companies using Altman Z-Score and cost of debt metrics
+    Interactive analysis of S&P 500 companies using Altman Z-Score and cost of debt metrics.
     """)
     return
 
@@ -108,7 +112,7 @@ def _(mo):
 
     analysis_tab = mo.md("""
     ## Portfolio Analysis
-    Use this tab to switch to your CV quickly, then scroll down this notebook for the full S&P 500 analysis charts and tables.
+    Select this view to show the full S&P 500 analysis charts and tables.
     """)
 
     view_selector = mo.ui.radio(
@@ -137,14 +141,12 @@ def _():
 @app.cell
 def _(mo, pd, view_selector):
     mo.stop(view_selector.value != "Portfolio Analysis")
-    # Load data from gist (remotely hosted)
     csv_url = "https://gist.githubusercontent.com/DrAYim/80393243abdbb4bfe3b45fef58e8d3c8/raw/ed5cfd9f210bf80cb59a5f420bf8f2b88a9c2dcd/sp500_ZScore_AvgCostofDebt.csv"
 
     df_final = pd.read_csv(csv_url)
 
-    # Data cleaning
     df_final = df_final.dropna(subset=['AvgCost_of_Debt', 'Z_Score_lag', 'Sector_Key'])
-    df_final = df_final[(df_final['AvgCost_of_Debt'] < 5)]   # Filter extreme outliers
+    df_final = df_final[(df_final['AvgCost_of_Debt'] < 5)]
     df_final['Debt_Cost_Percent'] = df_final['AvgCost_of_Debt'] * 100
     df_final['Market_Cap_B'] = df_final['Market_Cap'] / 1e9
     return (df_final,)
@@ -152,37 +154,34 @@ def _(mo, pd, view_selector):
 
 @app.cell
 def _(df_final, mo):
-    # Create interactive filters
-
     all_sectors = sorted(df_final['Sector_Key'].unique().tolist())
     sector_dropdown = mo.ui.multiselect(
         options=all_sectors,
         value=all_sectors[:3],
-        label="📂 Filter by Sector",
+        label="Filter by Sector",
     )
 
     cap_slider = mo.ui.slider(
-        start=0, 
+        start=0,
         stop=200,
-        step=10, 
+        step=10,
         value=0,
-        label="💰 Min Market Cap ($ Billions)"
+        label="Min Market Cap ($ Billions)",
     )
     return cap_slider, sector_dropdown
 
 
 @app.cell
 def _(cap_slider, df_final, sector_dropdown):
-    # Apply filters
     filtered_portfolio = df_final[
-        (df_final['Sector_Key'].isin(sector_dropdown.value)) &
-        (df_final['Market_Cap_B'] >= cap_slider.value)
+        (df_final['Sector_Key'].isin(sector_dropdown.value))
+        & (df_final['Market_Cap_B'] >= cap_slider.value)
     ]
 
     count = len(filtered_portfolio)
     avg_zscore = filtered_portfolio['Z_Score_lag'].mean() if count > 0 else 0
     avg_debt_cost = filtered_portfolio['Debt_Cost_Percent'].mean() if count > 0 else 0
-    return count, filtered_portfolio
+    return avg_debt_cost, avg_zscore, count, filtered_portfolio
 
 
 @app.cell
@@ -194,20 +193,18 @@ async def _(micropip):
 
 
 @app.cell
-def _(count, filtered_portfolio, mo):
-    # Summary metrics
+def _(avg_debt_cost, avg_zscore, count, mo):
     mo.md(f"""
-    ### 📈 Analysis Summary
+    ### Analysis Summary
     - **Companies**: {count} observations
-    - **Avg Z-Score**: {filtered_portfolio['Z_Score_lag'].mean():.2f}
-    - **Avg Debt Cost**: {filtered_portfolio['Debt_Cost_Percent'].mean():.2f}%
+    - **Avg Z-Score**: {avg_zscore:.2f}
+    - **Avg Debt Cost**: {avg_debt_cost:.2f}%
     """)
     return
 
 
 @app.cell
 def _(count, filtered_portfolio, px):
-    # Scatter plot: Z-Score vs Debt Cost
     fig_scatter = px.scatter(
         filtered_portfolio,
         x='Z_Score_lag',
@@ -219,36 +216,33 @@ def _(count, filtered_portfolio, px):
         labels={
             'Z_Score_lag': 'Altman Z-Score (lagged)',
             'Debt_Cost_Percent': 'Avg. Cost of Debt (%)',
-            'Market_Cap_B': 'Market Cap ($B)'
+            'Market_Cap_B': 'Market Cap ($B)',
         },
         template='plotly_white',
         width=1000,
-        height=600
+        height=600,
     )
 
-    # Add distress threshold line
     fig_scatter.add_vline(
-        x=1.81, 
-        line_dash="dash", 
+        x=1.81,
+        line_dash="dash",
         line_color="red",
         annotation_text="Distress Zone (Z < 1.81)",
-        annotation_position="bottom right"
+        annotation_position="bottom right",
     )
 
-    # Add safe threshold line
     fig_scatter.add_vline(
         x=2.99,
         line_dash="dash",
         line_color="green",
         annotation_text="Safe Zone (Z > 2.99)",
-        annotation_position="top right"
+        annotation_position="top right",
     )
     return
 
 
 @app.cell
 def _(count, filtered_portfolio, px):
-    # Bar chart: Top 10 companies by market cap
     top_companies = filtered_portfolio.nlargest(10, 'Market_Cap_B')
 
     fig_bar = px.bar(
@@ -260,7 +254,7 @@ def _(count, filtered_portfolio, px):
         labels={'Market_Cap_B': 'Market Cap ($B)', 'Name': 'Company'},
         template='plotly_white',
         height=500,
-        width=1000
+        width=1000,
     )
     fig_bar.update_layout(yaxis={'categoryorder': 'total ascending'})
     return
@@ -268,11 +262,10 @@ def _(count, filtered_portfolio, px):
 
 @app.cell
 def _(filtered_portfolio, px):
-    # Distribution: Sector comparison
     sector_stats = filtered_portfolio.groupby('Sector_Key').agg({
         'Z_Score_lag': 'mean',
         'Debt_Cost_Percent': 'mean',
-        'Name': 'count'
+        'Name': 'count',
     }).reset_index()
     sector_stats.columns = ['Sector', 'Avg Z-Score', 'Avg Debt Cost %', 'Company Count']
 
@@ -284,7 +277,7 @@ def _(filtered_portfolio, px):
         title="Sector Comparison: Z-Score & Debt Cost",
         template='plotly_white',
         height=500,
-        width=1000
+        width=1000,
     )
     return
 
@@ -293,7 +286,7 @@ def _(filtered_portfolio, px):
 def _(mo):
     mo.md(r"""
     ---
-    ### 📋 Data Table
+    ### Data Table
     View filtered data in table format below.
     Use the drill-down controls to focus on specific sectors.
     """)
@@ -302,19 +295,18 @@ def _(mo):
 
 @app.cell
 def _(filtered_portfolio, mo):
-    # Drill-down controls for the data table
     table_sectors = sorted(filtered_portfolio['Sector_Key'].unique().tolist())
     table_sector_filter = mo.ui.multiselect(
         options=table_sectors,
         value=table_sectors,
-        label="🔎 Table sector drill-down",
+        label="Table sector drill-down",
     )
     table_rows = mo.ui.slider(
         start=10,
         stop=100,
         step=10,
         value=30,
-        label="📄 Rows to show",
+        label="Rows to show",
     )
 
     mo.vstack([table_sector_filter, table_rows])
@@ -323,7 +315,6 @@ def _(filtered_portfolio, mo):
 
 @app.cell
 def _(filtered_portfolio, mo, table_rows, table_sector_filter):
-    # Display drill-down data table
     if len(filtered_portfolio) == 0:
         table_output = mo.md("No data matches the selected filters")
     else:
@@ -352,14 +343,13 @@ def _(filtered_portfolio, mo, table_rows, table_sector_filter):
 def _(mo):
     mo.md(r"""
     ---
-    ### 📊 Additional Visualizations
+    ### Additional Visualizations
     """)
     return
 
 
 @app.cell
 def _(filtered_portfolio, px):
-    # Pie chart: Market Cap by Sector
     sector_market_cap = filtered_portfolio.groupby('Sector_Key')['Market_Cap_B'].sum().reset_index()
 
     fig_pie = px.pie(
@@ -369,14 +359,13 @@ def _(filtered_portfolio, px):
         title="Market Cap Distribution by Sector",
         template='plotly_white',
         height=500,
-        width=800
+        width=800,
     )
     return
 
 
 @app.cell
 def _(filtered_portfolio, px):
-    # Histogram: Z-Score Distribution
     fig_zscore_hist = px.histogram(
         filtered_portfolio,
         x='Z_Score_lag',
@@ -385,10 +374,9 @@ def _(filtered_portfolio, px):
         labels={'Z_Score_lag': 'Z-Score', 'count': 'Frequency'},
         template='plotly_white',
         height=500,
-        width=900
+        width=900,
     )
 
-    # Add distress zone annotations
     fig_zscore_hist.add_vline(x=1.81, line_dash="dash", line_color="red", annotation_text="Distress Zone")
     fig_zscore_hist.add_vline(x=2.99, line_dash="dash", line_color="green", annotation_text="Safe Zone")
     return
@@ -396,7 +384,6 @@ def _(filtered_portfolio, px):
 
 @app.cell
 def _(filtered_portfolio, px):
-    # Box plot: Z-Score by Sector
     fig_box = px.box(
         filtered_portfolio,
         x='Sector_Key',
@@ -406,14 +393,13 @@ def _(filtered_portfolio, px):
         template='plotly_white',
         height=500,
         width=1000,
-        color='Sector_Key'
+        color='Sector_Key',
     )
     return
 
 
 @app.cell
 def _(filtered_portfolio, px):
-    # Histogram: Debt Cost Distribution
     fig_debt_hist = px.histogram(
         filtered_portfolio,
         x='Debt_Cost_Percent',
@@ -422,14 +408,13 @@ def _(filtered_portfolio, px):
         labels={'Debt_Cost_Percent': 'Avg Cost of Debt (%)', 'count': 'Frequency'},
         template='plotly_white',
         height=500,
-        width=900
+        width=900,
     )
     return
 
 
 @app.cell
 def _(filtered_portfolio, px):
-    # Scatter: Market Cap vs Z-Score (colored by debt cost)
     fig_market_zscore = px.scatter(
         filtered_portfolio,
         x='Market_Cap_B',
@@ -441,12 +426,12 @@ def _(filtered_portfolio, px):
         labels={
             'Market_Cap_B': 'Market Cap ($B)',
             'Z_Score_lag': 'Z-Score',
-            'Debt_Cost_Percent': 'Debt Cost (%)'
+            'Debt_Cost_Percent': 'Debt Cost (%)',
         },
         template='plotly_white',
         height=600,
         width=1000,
-        color_continuous_scale='RdYlGn_r'
+        color_continuous_scale='RdYlGn_r',
     )
     return
 
@@ -454,14 +439,13 @@ def _(filtered_portfolio, px):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ### 🔗 Correlation Analysis
+    ### Correlation Analysis
     """)
     return
 
 
 @app.cell
 def _(filtered_portfolio, mo, px):
-    # Correlation heatmap for key financial metrics
     corr_columns = ['Z_Score_lag', 'Debt_Cost_Percent', 'Market_Cap_B']
     corr_df = filtered_portfolio[corr_columns].dropna()
 
@@ -476,7 +460,7 @@ def _(filtered_portfolio, mo, px):
             zmin=-1,
             zmax=1,
             title='Correlation Matrix: Z-Score, Debt Cost, and Market Cap',
-            aspect='auto'
+            aspect='auto',
         )
         fig_corr.update_layout(width=900, height=500)
         corr_output = fig_corr
