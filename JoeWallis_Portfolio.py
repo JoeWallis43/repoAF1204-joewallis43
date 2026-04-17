@@ -111,14 +111,11 @@ def _(mo):
     Use this tab to switch to your CV quickly, then scroll down this notebook for the full S&P 500 analysis charts and tables.
     """)
 
-    view_selector = mo.ui.radio(
-        options=["CV", "Portfolio Analysis"],
-        value="CV",
-        label="View",
-    )
-    selected_panel = cv_tab if view_selector.value == "CV" else analysis_tab
-    mo.vstack([view_selector, selected_panel])
-    return view_selector
+    mo.ui.tabs({
+        "📄 CV": cv_tab,
+        "📊 Portfolio Analysis": analysis_tab,
+    })
+    return
 
 
 @app.cell
@@ -134,8 +131,7 @@ def _():
 
 
 @app.cell
-def _(mo, pd, view_selector):
-    mo.stop(view_selector.value != "Portfolio Analysis")
+def _(pd):
     # Load data from gist (remotely hosted)
     csv_url = "https://gist.githubusercontent.com/DrAYim/80393243abdbb4bfe3b45fef58e8d3c8/raw/ed5cfd9f210bf80cb59a5f420bf8f2b88a9c2dcd/sp500_ZScore_AvgCostofDebt.csv"
 
