@@ -130,12 +130,9 @@ def _(mo):
 def _():
     import marimo as mo
     import pandas as pd
-    import numpy as np
+    import plotly.express as px
 
-    # Require micropip to install packages in the WASM environment
-    import micropip
-
-    return micropip, mo, pd
+    return mo, pd, px
 
 
 @app.cell
@@ -183,13 +180,6 @@ def _(cap_slider, df_final, sector_dropdown):
     avg_debt_cost = filtered_portfolio['Debt_Cost_Percent'].mean() if count > 0 else 0
     return avg_debt_cost, avg_zscore, count, filtered_portfolio
 
-
-@app.cell
-async def _(micropip):
-    await micropip.install('plotly')
-    import plotly.express as px
-
-    return (px,)
 
 
 @app.cell
