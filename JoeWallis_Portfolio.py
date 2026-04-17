@@ -29,6 +29,10 @@ def _(mo):
 # Joe Wallis - AF1204 Coursework Portfolio
 **S&P 500 Z-Score Analysis and Financial Metrics**
 
+### Quick Links
+- [Open CV (PDF)](./public/CV_FEB.pdf)
+- [LinkedIn Profile](https://www.linkedin.com/in/joe-wallis-b4326b250)
+
 ## Personal Details
 - **Name:** Joe Wallis
 - **Age:** 20
